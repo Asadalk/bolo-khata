@@ -1,0 +1,326 @@
+{
+ "_about": "Common documents for common tasks. Mostly general guidance (verified:false) because exact lists vary by state and change; facts_block marks them as 'general guidance, confirm at the office/portal'. Entries contain NO phone numbers on purpose.",
+ "entries": [
+  {
+   "id": "docs_aadhaar_update",
+   "track": "everyday",
+   "kind": "documents",
+   "title": "Documents: Aadhaar update",
+   "fact": "Aadhaar address update needs one proof-of-address document in your name, for example passport, voter ID, ration card, bank passbook or statement, or a recent electricity, water or gas bill; name change needs a proof-of-identity document; date of birth change needs a proof such as birth certificate, class 10 marksheet or passport. UIDAI publishes the full accepted list on uidai.gov.in.",
+   "numbers": [],
+   "urls": [
+    "uidai.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "aadhaar documents",
+     "documents for aadhaar",
+     "proof of address",
+     "address proof"
+    ],
+    "hinglish": [
+     "aadhar ke liye kaagaz",
+     "aadhar ke liye document",
+     "address proof",
+     "pata badalne ke liye"
+    ],
+    "hi": [
+     "आधार के लिए दस्तावेज",
+     "पते का प्रमाण",
+     "आधार अपडेट के लिए",
+     "पता बदलने"
+    ],
+    "ta": [
+     "ஆதார் முகவரி",
+     "முகவரி சான்று"
+    ],
+    "te": [
+     "ఆధార్ చిరునామా",
+     "చిరునామా రుజువు"
+    ],
+    "bn": [
+     "ঠিকানার প্রমাণ"
+    ],
+    "mr": [
+     "पत्त्याचा पुरावा"
+    ],
+    "kn": [
+     "ವಿಳಾಸ ಪುರಾವೆ"
+    ],
+    "gu": [
+     "સરનામાનો પુરાવો"
+    ]
+   },
+   "source": "https://uidai.gov.in",
+   "verified": false,
+   "note": "examples from UIDAI's list of supporting documents; list is revised periodically"
+  },
+  {
+   "id": "docs_ration_card",
+   "track": "civic",
+   "kind": "documents",
+   "title": "Documents: new ration card",
+   "fact": "A new ration card usually needs Aadhaar of all family members, proof of address, an income certificate (for priority/BPL cards), passport photos of the head of family, and bank details; the exact list and form are set by your state food department.",
+   "numbers": [],
+   "urls": [
+    "nfsa.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "new ration card",
+     "ration card documents",
+     "lost ration card",
+     "apply ration card"
+    ],
+    "hinglish": [
+     "naya ration card",
+     "ration card banwana",
+     "ration card kho gaya",
+     "ration card ke liye kaagaz"
+    ],
+    "hi": [
+     "नया राशन कार्ड",
+     "राशन कार्ड बनवाना",
+     "राशन कार्ड खो"
+    ],
+    "ta": [
+     "புதிய ரேஷன் கார்டு",
+     "ரேஷன் கார்டு தொலைந்து",
+     "புதிய கார்டு"
+    ],
+    "bn": [
+     "নতুন রেশন কার্ড"
+    ],
+    "te": [
+     "కొత్త రేషన్ కార్డు"
+    ],
+    "mr": [
+     "नवीन रेशन कार्ड",
+     "नवीन शिधापत्रिका"
+    ],
+    "od": [
+     "ନୂଆ ରାସନ କାର୍ଡ",
+     "ରାସନ କାର୍ଡ ହଜି"
+    ],
+    "gu": [
+     "નવું રેશન કાર્ડ"
+    ]
+   },
+   "source": "https://nfsa.gov.in",
+   "verified": false,
+   "note": "state-specific; general guidance only"
+  },
+  {
+   "id": "docs_gst_registration",
+   "track": "small_business",
+   "kind": "documents",
+   "title": "Documents: GST registration",
+   "fact": "GST registration on gst.gov.in generally needs PAN of the business or owner, Aadhaar (for authentication), a photo of the owner, proof of business address (electricity bill, rent agreement or owner's NOC), and bank account proof (cancelled cheque or passbook/statement). Registration is free.",
+   "numbers": [],
+   "urls": [
+    "gst.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "gst documents",
+     "documents for gst",
+     "gst registration documents",
+     "how to register gst"
+    ],
+    "hinglish": [
+     "gst ke liye kaagaz",
+     "gst ke liye document",
+     "gst registration kaise"
+    ],
+    "hi": [
+     "जीएसटी के लिए दस्तावेज",
+     "जीएसटी रजिस्ट्रेशन",
+     "जीएसटी पंजीकरण"
+    ],
+    "bn": [
+     "জিএসটি রেজিস্ট্রেশন",
+     "জিএসটি নিবন্ধন"
+    ],
+    "ta": [
+     "ஜிஎஸ்டி பதிவு"
+    ],
+    "te": [
+     "జీఎస్టీ నమోదు",
+     "జీఎస్టీ రిజిస్ట్రేషన్"
+    ],
+    "mr": [
+     "जीएसटी नोंदणी"
+    ],
+    "kn": [
+     "ಜಿಎಸ್ಟಿ ನೋಂದಣಿ"
+    ],
+    "gu": [
+     "જીએસટી નોંધણી"
+    ]
+   },
+   "source": "https://www.gst.gov.in",
+   "verified": false,
+   "note": "general list; exact requirements depend on business type (proprietor/partnership/company)"
+  },
+  {
+   "id": "docs_pm_kisan",
+   "track": "small_business",
+   "kind": "documents",
+   "title": "Documents: PM-KISAN",
+   "fact": "PM-KISAN registration generally needs Aadhaar, land ownership record of the farmer's name (khatauni/patta/7-12 as per state), a bank account linked with Aadhaar, and a mobile number; e-KYC must be completed (OTP, biometric at CSC, or face authentication app).",
+   "numbers": [],
+   "urls": [
+    "pmkisan.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "pm kisan documents",
+     "pm kisan registration",
+     "pm kisan ekyc",
+     "e-kyc"
+    ],
+    "hinglish": [
+     "pm kisan ke liye kaagaz",
+     "pm kisan registration",
+     "ekyc",
+     "e kyc"
+    ],
+    "hi": [
+     "पीएम किसान के लिए दस्तावेज",
+     "पीएम किसान पंजीकरण",
+     "ई-केवाईसी",
+     "खतौनी"
+    ],
+    "mr": [
+     "सातबारा",
+     "७/१२"
+    ],
+    "ta": [
+     "பட்டா"
+    ],
+    "te": [
+     "పట్టా"
+    ]
+   },
+   "source": "https://pmkisan.gov.in",
+   "verified": false,
+   "note": "general guidance; land record names vary by state"
+  },
+  {
+   "id": "docs_ayushman_card",
+   "track": "healthcare",
+   "kind": "documents",
+   "title": "Documents: Ayushman card",
+   "fact": "To get the Ayushman (PM-JAY) card you usually need Aadhaar and a mobile number (and ration card or family ID in some states); first check eligibility at pmjay.gov.in or the Ayushman app; the card itself is free.",
+   "numbers": [],
+   "urls": [
+    "pmjay.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "ayushman card documents",
+     "how to make ayushman card",
+     "ayushman eligibility"
+    ],
+    "hinglish": [
+     "ayushman card kaise banaye",
+     "ayushman card banwana",
+     "ayushman ke liye kaagaz"
+    ],
+    "hi": [
+     "आयुष्मान कार्ड कैसे",
+     "आयुष्मान कार्ड बनवाना",
+     "आयुष्मान के लिए दस्तावेज"
+    ],
+    "bn": [
+     "আয়ুষ্মান কার্ড"
+    ],
+    "ta": [
+     "ஆயுஷ்மான் அட்டை"
+    ],
+    "te": [
+     "ఆయుష్మాన్ కార్డు"
+    ],
+    "mr": [
+     "आयुष्मान कार्ड"
+    ]
+   },
+   "source": "https://pmjay.gov.in",
+   "verified": false,
+   "note": "state variations (family ID etc.)"
+  },
+  {
+   "id": "docs_old_age_pension",
+   "track": "civic",
+   "kind": "documents",
+   "title": "Documents: old age pension",
+   "fact": "Old-age pension applications usually need age proof (Aadhaar, birth certificate or school certificate), Aadhaar, proof of BPL status or income certificate, bank or post office passbook, and a passport photo; submit through the state social welfare office, panchayat/municipality or a CSC.",
+   "numbers": [],
+   "urls": [
+    "nsap.nic.in"
+   ],
+   "aliases": {
+    "en": [
+     "old age pension documents",
+     "how to apply old age pension",
+     "apply pension"
+    ],
+    "hinglish": [
+     "budhapa pension ke liye kaagaz",
+     "pension ke liye document",
+     "pension kaise apply"
+    ],
+    "hi": [
+     "पेंशन के लिए दस्तावेज",
+     "वृद्धावस्था पेंशन के लिए",
+     "पेंशन आवेदन"
+    ],
+    "mr": [
+     "पेन्शन अर्ज",
+     "निवृत्तीवेतन अर्ज"
+    ],
+    "bn": [
+     "বার্ধক্য ভাতার আবেদন"
+    ],
+    "ta": [
+     "முதியோர் உதவித்தொகை விண்ணப்ப"
+    ],
+    "te": [
+     "పింఛన్ దరఖాస్తు"
+    ]
+   },
+   "source": "https://nsap.nic.in",
+   "verified": false,
+   "note": "state-specific forms and eligibility"
+  },
+  {
+   "id": "docs_udyam",
+   "track": "small_business",
+   "kind": "documents",
+   "title": "Documents: Udyam registration",
+   "fact": "Udyam (MSME) registration needs only Aadhaar of the owner/partner/director (OTP to linked mobile); PAN and GST details are pulled automatically where applicable. No documents need to be uploaded and it is free at udyamregistration.gov.in.",
+   "numbers": [],
+   "urls": [
+    "udyamregistration.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "udyam documents",
+     "msme documents",
+     "documents for msme"
+    ],
+    "hinglish": [
+     "udyam ke liye kaagaz",
+     "msme ke liye document"
+    ],
+    "hi": [
+     "उद्यम के लिए दस्तावेज",
+     "एमएसएमई के लिए दस्तावेज"
+    ]
+   },
+   "source": "https://udyamregistration.gov.in",
+   "verified": true,
+   "checked": "Udyam portal home page: free, no documents/proof to upload"
+  }
+ ]
+}

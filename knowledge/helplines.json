@@ -1,0 +1,2235 @@
+{
+ "_about": "National helplines. Only numbers with verified:true are ever shown to the LLM. 'checked' says how it was verified (web search on 2026-11-24 against official/government pages unless noted).",
+ "entries": [
+  {
+   "id": "emergency_112",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Emergency Response (ERSS) 112",
+   "fact": "Any emergency (police, fire, ambulance, women or child in danger): call 112, free, 24x7, all over India; also the 112 India app. Old numbers 100 (police) and 101 (fire) still work in most states.",
+   "numbers": [
+    "112",
+    "100",
+    "101"
+   ],
+   "urls": [
+    "112.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "emergency",
+     "police",
+     "fire brigade",
+     "fire",
+     "accident",
+     "danger",
+     "help me",
+     "112"
+    ],
+    "hinglish": [
+     "emergency",
+     "police",
+     "pulis",
+     "aag",
+     "aag lagi",
+     "durghatna",
+     "khatra",
+     "bachao",
+     "madad chahiye turant"
+    ],
+    "hi": [
+     "आपातकाल",
+     "आपात",
+     "इमरजेंसी",
+     "पुलिस",
+     "आग",
+     "दुर्घटना",
+     "हादसा",
+     "खतरा",
+     "बचाओ"
+    ],
+    "mr": [
+     "आणीबाणी",
+     "पोलीस",
+     "आग",
+     "अपघात",
+     "धोका",
+     "वाचवा"
+    ],
+    "bn": [
+     "জরুরি",
+     "পুলিশ",
+     "আগুন",
+     "দুর্ঘটনা",
+     "বিপদ",
+     "বাঁচাও"
+    ],
+    "ta": [
+     "அவசர",
+     "காவல்",
+     "போலீஸ்",
+     "தீ",
+     "விபத்து",
+     "ஆபத்து"
+    ],
+    "te": [
+     "అత్యవసర",
+     "పోలీస్",
+     "అగ్ని",
+     "ప్రమాదం",
+     "కాపాడండి"
+    ],
+    "kn": [
+     "ತುರ್ತು",
+     "ಪೊಲೀಸ್",
+     "ಬೆಂಕಿ",
+     "ಅಪಘಾತ",
+     "ಅಪಾಯ"
+    ],
+    "ml": [
+     "അടിയന്തര",
+     "പോലീസ്",
+     "തീ",
+     "അപകടം"
+    ],
+    "gu": [
+     "કટોકટી",
+     "ઇમરજન્સી",
+     "પોલીસ",
+     "આગ",
+     "અકસ્માત"
+    ],
+    "pa": [
+     "ਐਮਰਜੈਂਸੀ",
+     "ਪੁਲਿਸ",
+     "ਅੱਗ",
+     "ਹਾਦਸਾ"
+    ],
+    "od": [
+     "ଜରୁରୀ",
+     "ପୋଲିସ",
+     "ନିଆଁ",
+     "ଦୁର୍ଘଟଣା"
+    ]
+   },
+   "source": "https://112.gov.in",
+   "verified": true,
+   "checked": "well-established national ERSS number (MHA); 100/101 legacy numbers routed to 112 in many states"
+  },
+  {
+   "id": "ambulance_108",
+   "track": "healthcare",
+   "kind": "helpline",
+   "title": "Ambulance 108 / 102",
+   "fact": "Free emergency ambulance: call 108 (run by the state). Many states also run 102, a free ambulance for pregnant women and newborns. If 108 does not connect, call 112.",
+   "numbers": [
+    "108",
+    "102",
+    "112"
+   ],
+   "urls": [],
+   "aliases": {
+    "en": [
+     "ambulance",
+     "heart attack",
+     "unconscious",
+     "bleeding",
+     "delivery pain",
+     "labour pain",
+     "pregnant",
+     "snake bite",
+     "108",
+     "102"
+    ],
+    "hinglish": [
+     "ambulance",
+     "embulance",
+     "gaadi bulao hospital",
+     "behosh",
+     "khoon beh",
+     "delivery",
+     "prasav",
+     "garbhvati",
+     "saanp kaata",
+     "dil ka daura"
+    ],
+    "hi": [
+     "एम्बुलेंस",
+     "एंबुलेंस",
+     "बेहोश",
+     "खून बह",
+     "प्रसव",
+     "डिलीवरी",
+     "गर्भवती",
+     "सांप ने काटा",
+     "दिल का दौरा"
+    ],
+    "mr": [
+     "रुग्णवाहिका",
+     "ॲम्ब्युलन्स",
+     "बेशुद्ध",
+     "प्रसूती",
+     "गरोदर",
+     "साप चावला"
+    ],
+    "bn": [
+     "অ্যাম্বুলেন্স",
+     "অজ্ঞান",
+     "প্রসব",
+     "গর্ভবতী",
+     "সাপে কামড়"
+    ],
+    "ta": [
+     "ஆம்புலன்ஸ்",
+     "மயக்கம்",
+     "பிரசவ",
+     "கர்ப்பிணி",
+     "பாம்பு கடி"
+    ],
+    "te": [
+     "అంబులెన్స్",
+     "స్పృహ",
+     "ప్రసవ",
+     "గర్భిణి",
+     "పాము కాటు"
+    ],
+    "kn": [
+     "ಆಂಬ್ಯುಲೆನ್ಸ್",
+     "ಪ್ರಜ್ಞೆ",
+     "ಹೆರಿಗೆ",
+     "ಗರ್ಭಿಣಿ"
+    ],
+    "ml": [
+     "ആംബുലൻസ്",
+     "ബോധം",
+     "പ്രസവ",
+     "ഗർഭിണി"
+    ],
+    "gu": [
+     "એમ્બ્યુલન્સ",
+     "બેભાન",
+     "પ્રસૂતિ",
+     "ગર્ભવતી"
+    ],
+    "pa": [
+     "ਐਂਬੂਲੈਂਸ",
+     "ਬੇਹੋਸ਼",
+     "ਜਣੇਪਾ",
+     "ਗਰਭਵਤੀ"
+    ],
+    "od": [
+     "ଆମ୍ବୁଲାନ୍ସ",
+     "ଅଚେତ",
+     "ପ୍ରସବ",
+     "ଗର୍ଭବତୀ"
+    ]
+   },
+   "source": "https://nhm.gov.in",
+   "verified": true,
+   "checked": "108/102 are National Health Mission ambulance numbers run by states; availability of 102 varies by state (stated in fact)"
+  },
+  {
+   "id": "women_181",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Women Helpline 181",
+   "fact": "Women Helpline 181: free, 24x7, for any woman facing violence, harassment or needing help (Mission Shakti). It is linked with 112 and One Stop Centres. In immediate danger call 112.",
+   "numbers": [
+    "181",
+    "112"
+   ],
+   "urls": [
+    "missionshakti.wcd.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "women helpline",
+     "domestic violence",
+     "harassment",
+     "dowry",
+     "abuse",
+     "stalking",
+     "eve teasing",
+     "woman in danger",
+     "181"
+    ],
+    "hinglish": [
+     "mahila helpline",
+     "mahila",
+     "ghar me maar",
+     "pati maarta",
+     "pati marta hai",
+     "dahej",
+     "chhedchhad",
+     "pareshan karta",
+     "aurat ki madad"
+    ],
+    "hi": [
+     "महिला हेल्पलाइन",
+     "महिला",
+     "घरेलू हिंसा",
+     "मारपीट",
+     "दहेज",
+     "छेड़छाड़",
+     "उत्पीड़न",
+     "पति मारता"
+    ],
+    "mr": [
+     "महिला",
+     "कौटुंबिक हिंसा",
+     "हुंडा",
+     "छळ",
+     "मारहाण"
+    ],
+    "bn": [
+     "মহিলা",
+     "নারী",
+     "গার্হস্থ্য হিংসা",
+     "পণ",
+     "যৌতুক",
+     "হয়রানি",
+     "নির্যাতন"
+    ],
+    "ta": [
+     "பெண்கள்",
+     "மகளிர்",
+     "குடும்ப வன்முறை",
+     "வரதட்சணை",
+     "துன்புறுத்தல்"
+    ],
+    "te": [
+     "మహిళా",
+     "గృహ హింస",
+     "వరకట్నం",
+     "వేధింపు"
+    ],
+    "kn": [
+     "ಮಹಿಳಾ",
+     "ಕೌಟುಂಬಿಕ ದೌರ್ಜನ್ಯ",
+     "ವರದಕ್ಷಿಣೆ",
+     "ಕಿರುಕುಳ"
+    ],
+    "ml": [
+     "വനിതാ",
+     "സ്ത്രീ",
+     "ഗാർഹിക പീഡന",
+     "സ്ത്രീധന",
+     "പീഡനം"
+    ],
+    "gu": [
+     "મહિલા",
+     "ઘરેલુ હિંસા",
+     "દહેજ",
+     "હેરાનગતિ"
+    ],
+    "pa": [
+     "ਮਹਿਲਾ",
+     "ਔਰਤ",
+     "ਘਰੇਲੂ ਹਿੰਸਾ",
+     "ਦਾਜ"
+    ],
+    "od": [
+     "ମହିଳା",
+     "ଘରୋଇ ହିଂସା",
+     "ଯୌତୁକ",
+     "ନିର୍ଯାତନା"
+    ]
+   },
+   "source": "https://www.myscheme.gov.in/schemes/whl-181",
+   "verified": true,
+   "checked": "myScheme WHL-181 page, Rajya Sabha reply 2024; 24x7 toll-free, integrated with ERSS-112 and 1098"
+  },
+  {
+   "id": "women_police_1091",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Women police helpline 1091 (state)",
+   "fact": "Some state police run a women-in-distress line 1091; availability varies by state. Prefer 181 or 112.",
+   "numbers": [
+    "1091"
+   ],
+   "urls": [],
+   "aliases": {
+    "en": [
+     "1091",
+     "women police"
+    ],
+    "hinglish": [
+     "mahila police"
+    ],
+    "hi": [
+     "महिला पुलिस"
+    ]
+   },
+   "source": "",
+   "verified": false,
+   "note": "state-specific, not confirmed against an official national page this session"
+  },
+  {
+   "id": "child_1098",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Child Helpline 1098",
+   "fact": "Child Helpline 1098: free, 24x7, for any child in danger, lost, abused, working as child labour, or facing child marriage (Ministry of Women and Child Development, linked with 112).",
+   "numbers": [
+    "1098",
+    "112"
+   ],
+   "urls": [],
+   "aliases": {
+    "en": [
+     "child helpline",
+     "childline",
+     "child abuse",
+     "lost child",
+     "missing child",
+     "child labour",
+     "child marriage",
+     "1098",
+     "child begging",
+     "begging child",
+     "child beggar",
+     "street child"
+    ],
+    "hinglish": [
+     "bachcha kho gaya",
+     "bacha kho gaya",
+     "bachche ko maar",
+     "baal shram",
+     "baal vivah",
+     "bal vivah",
+     "bachchon ki madad",
+     "bachcha bheekh",
+     "bacha bheekh",
+     "bheekh maang",
+     "bhikh maang",
+     "bachche bheekh"
+    ],
+    "hi": [
+     "चाइल्डलाइन",
+     "बच्चा खो गया",
+     "बच्चे",
+     "बाल श्रम",
+     "बाल विवाह",
+     "बाल शोषण",
+     "गुमशुदा बच्चा",
+     "भीख",
+     "बच्चा भीख",
+     "भीख मांग"
+    ],
+    "mr": [
+     "मूल हरवले",
+     "बालमजुरी",
+     "बालविवाह",
+     "मुलांवर अत्याचार"
+    ],
+    "bn": [
+     "শিশু",
+     "চাইল্ডলাইন",
+     "শিশুশ্রম",
+     "বাল্যবিবাহ",
+     "হারিয়ে গেছে"
+    ],
+    "ta": [
+     "குழந்தை",
+     "குழந்தைத் தொழிலாளர்",
+     "குழந்தை திருமண",
+     "காணாமல்"
+    ],
+    "te": [
+     "పిల్లల",
+     "బాల కార్మిక",
+     "బాల్య వివాహ",
+     "తప్పిపోయిన"
+    ],
+    "kn": [
+     "ಮಕ್ಕಳ",
+     "ಬಾಲ ಕಾರ್ಮಿಕ",
+     "ಬಾಲ್ಯ ವಿವಾಹ"
+    ],
+    "ml": [
+     "കുട്ടി",
+     "ബാലവേല",
+     "ശൈശവ വിവാഹ"
+    ],
+    "gu": [
+     "બાળક",
+     "બાળ મજૂરી",
+     "બાળ લગ્ન"
+    ],
+    "pa": [
+     "ਬੱਚਾ",
+     "ਬਾਲ ਮਜ਼ਦੂਰੀ",
+     "ਬਾਲ ਵਿਆਹ"
+    ],
+    "od": [
+     "ଶିଶୁ",
+     "ପିଲା",
+     "ଶିଶୁ ଶ୍ରମ",
+     "ବାଲ୍ୟ ବିବାହ"
+    ]
+   },
+   "source": "https://missionvatsalya.wcd.gov.in",
+   "verified": true,
+   "checked": "long-running national number; WCD documents confirm integration with ERSS-112"
+  },
+  {
+   "id": "cyber_fraud_1930",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "National Cyber Crime Helpline 1930",
+   "fact": "Lost money in online, UPI, OTP or bank fraud: call 1930 at once (run by state police; quick reporting can freeze the money), then file a complaint at cybercrime.gov.in and inform your bank.",
+   "numbers": [
+    "1930"
+   ],
+   "urls": [
+    "cybercrime.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "cyber",
+     "online fraud",
+     "upi fraud",
+     "otp fraud",
+     "scam",
+     "cheated online",
+     "hacked",
+     "fake call",
+     "money deducted",
+     "digital arrest",
+     "1930"
+    ],
+    "hinglish": [
+     "cyber",
+     "saibar",
+     "online fraud",
+     "froud",
+     "thagi",
+     "dhokha",
+     "dhokhadhadi",
+     "paise kat gaye",
+     "paisa kat gaya",
+     "otp de diya",
+     "upi fraud",
+     "account se paise"
+    ],
+    "hi": [
+     "साइबर",
+     "ऑनलाइन फ्रॉड",
+     "फ्रॉड",
+     "ठगी",
+     "धोखाधड़ी",
+     "धोखा",
+     "पैसे कट गए",
+     "ओटीपी",
+     "यूपीआई"
+    ],
+    "mr": [
+     "सायबर",
+     "फसवणूक",
+     "ऑनलाइन फसवणूक",
+     "पैसे कापले"
+    ],
+    "bn": [
+     "সাইবার",
+     "প্রতারণা",
+     "জালিয়াতি",
+     "অনলাইন ফ্রড",
+     "টাকা কেটে"
+    ],
+    "ta": [
+     "சைபர்",
+     "மோசடி",
+     "ஆன்லைன் மோசடி",
+     "பணம் போய்"
+    ],
+    "te": [
+     "సైబర్",
+     "మోసం",
+     "ఆన్‌లైన్ మోసం"
+    ],
+    "kn": [
+     "ಸೈಬರ್",
+     "ವಂಚನೆ",
+     "ಮೋಸ"
+    ],
+    "ml": [
+     "സൈബർ",
+     "തട്ടിപ്പ്"
+    ],
+    "gu": [
+     "સાયબર",
+     "છેતરપિંડી",
+     "ફ્રોડ"
+    ],
+    "pa": [
+     "ਸਾਈਬਰ",
+     "ਧੋਖਾ",
+     "ਠੱਗੀ"
+    ],
+    "od": [
+     "ସାଇବର",
+     "ଠକେଇ",
+     "ପ୍ରତାରଣା"
+    ]
+   },
+   "source": "https://cybercrime.gov.in",
+   "verified": true,
+   "checked": "MHA/I4C; Kerala & Mumbai police pages; replaced 155260 in 2022"
+  },
+  {
+   "id": "electricity_1912",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Electricity complaints 1912",
+   "fact": "Power cut, wrong or high electricity bill, meter or wire problem: call 1912, the electricity complaint number allotted to all electricity call centres; your bill also shows your power company's own helpline.",
+   "numbers": [
+    "1912"
+   ],
+   "urls": [
+    "powermin.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "electricity",
+     "power cut",
+     "power outage",
+     "electricity bill",
+     "current gone",
+     "meter",
+     "transformer",
+     "1912"
+    ],
+    "hinglish": [
+     "bijli",
+     "bijlee",
+     "light chali gayi",
+     "light nahi hai",
+     "bijli ka bill",
+     "current nahi",
+     "meter kharab",
+     "transformer jal gaya"
+    ],
+    "hi": [
+     "बिजली",
+     "बिजली का बिल",
+     "बिजली कटौती",
+     "लाइट चली",
+     "मीटर",
+     "ट्रांसफार्मर",
+     "करंट"
+    ],
+    "mr": [
+     "वीज",
+     "वीज बिल",
+     "लाईट गेली",
+     "मीटर"
+    ],
+    "bn": [
+     "বিদ্যুৎ",
+     "কারেন্ট",
+     "লোডশেডিং",
+     "বিদ্যুতের বিল",
+     "মিটার"
+    ],
+    "ta": [
+     "மின்சார",
+     "மின் தடை",
+     "மின் கட்டண",
+     "கரண்ட்",
+     "மீட்டர்"
+    ],
+    "te": [
+     "విద్యుత్",
+     "కరెంట్",
+     "కరెంటు",
+     "కరెంట్ బిల్లు",
+     "మీటర్"
+    ],
+    "kn": [
+     "ವಿದ್ಯುತ್",
+     "ಕರೆಂಟ್",
+     "ವಿದ್ಯುತ್ ಬಿಲ್"
+    ],
+    "ml": [
+     "വൈദ്യുതി",
+     "കറന്റ്",
+     "കറന്റ് ബിൽ"
+    ],
+    "gu": [
+     "વીજળી",
+     "લાઇટ",
+     "વીજ બિલ"
+    ],
+    "pa": [
+     "ਬਿਜਲੀ",
+     "ਬਿਜਲੀ ਦਾ ਬਿੱਲ"
+    ],
+    "od": [
+     "ବିଦ୍ୟୁତ",
+     "ବିଜୁଳି",
+     "କରେଣ୍ଟ"
+    ]
+   },
+   "source": "https://powermin.gov.in/en/content/electricity-call-center",
+   "verified": true,
+   "checked": "Ministry of Power page: 1912 allotted to electricity call centres"
+  },
+  {
+   "id": "consumer_1915",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "National Consumer Helpline 1915",
+   "fact": "Problem with a shop, product, online order, refund, telecom, bank or service: National Consumer Helpline 1915 or 1800-11-4000 (toll free, 8 am to 8 pm, not on national holidays), SMS 8800001915, or complain at consumerhelpline.gov.in.",
+   "numbers": [
+    "1915",
+    "1800-11-4000",
+    "8800001915"
+   ],
+   "urls": [
+    "consumerhelpline.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "consumer",
+     "refund",
+     "defective product",
+     "overcharged",
+     "shopkeeper cheated",
+     "online order",
+     "warranty",
+     "mrp",
+     "1915"
+    ],
+    "hinglish": [
+     "upbhokta",
+     "grahak",
+     "refund nahi",
+     "kharab saman",
+     "kharab product",
+     "dukandar ne thaga",
+     "zyada paise liye",
+     "mrp se zyada"
+    ],
+    "hi": [
+     "उपभोक्ता",
+     "ग्राहक",
+     "रिफंड",
+     "खराब सामान",
+     "दुकानदार",
+     "एमआरपी",
+     "वारंटी"
+    ],
+    "mr": [
+     "ग्राहक",
+     "ग्राहक तक्रार",
+     "परतावा",
+     "खराब वस्तू"
+    ],
+    "bn": [
+     "ভোক্তা",
+     "গ্রাহক",
+     "রিফান্ড",
+     "খারাপ জিনিস"
+    ],
+    "ta": [
+     "நுகர்வோர்",
+     "வாடிக்கையாளர்",
+     "பணம் திரும்ப"
+    ],
+    "te": [
+     "వినియోగదారు",
+     "వినియోగదారుల"
+    ],
+    "kn": [
+     "ಗ್ರಾಹಕ"
+    ],
+    "ml": [
+     "ഉപഭോക്തൃ",
+     "ഉപഭോക്താവ്"
+    ],
+    "gu": [
+     "ગ્રાહક"
+    ],
+    "pa": [
+     "ਖਪਤਕਾਰ",
+     "ਗਾਹਕ"
+    ],
+    "od": [
+     "ଉପଭୋକ୍ତା",
+     "ଗ୍ରାହକ"
+    ]
+   },
+   "source": "https://consumerhelpline.gov.in/public/contact",
+   "verified": true,
+   "checked": "official NCH contact page: 1915 / 1800 11 4000, 8 AM-8 PM except national holidays, SMS 8800001915"
+  },
+  {
+   "id": "elderline_14567",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Elderline 14567 (senior citizens)",
+   "fact": "Senior citizens (60+) needing information on pensions and schemes, legal help, emotional support, or facing abuse or neglect: Elderline 14567, free national helpline of the Ministry of Social Justice.",
+   "numbers": [
+    "14567"
+   ],
+   "urls": [],
+   "aliases": {
+    "en": [
+     "senior citizen",
+     "elderly",
+     "old age",
+     "old parents",
+     "aged",
+     "elderline",
+     "14567"
+    ],
+    "hinglish": [
+     "buzurg",
+     "bujurg",
+     "budhe",
+     "boodhe maa baap",
+     "vriddh",
+     "senior citizen"
+    ],
+    "hi": [
+     "बुजुर्ग",
+     "बुज़ुर्ग",
+     "वरिष्ठ नागरिक",
+     "वृद्ध",
+     "बूढ़े"
+    ],
+    "mr": [
+     "ज्येष्ठ नागरिक",
+     "वृद्ध",
+     "म्हातारे"
+    ],
+    "bn": [
+     "প্রবীণ",
+     "বয়স্ক",
+     "বৃদ্ধ"
+    ],
+    "ta": [
+     "மூத்த குடிமக்கள்",
+     "முதியோர்",
+     "வயதான"
+    ],
+    "te": [
+     "వృద్ధుల",
+     "వృద్ధులు",
+     "సీనియర్ సిటిజన్"
+    ],
+    "kn": [
+     "ಹಿರಿಯ ನಾಗರಿಕ",
+     "ವೃದ್ಧ"
+    ],
+    "ml": [
+     "മുതിർന്ന പൗര",
+     "വയോജന",
+     "വൃദ്ധ"
+    ],
+    "gu": [
+     "વરિષ્ઠ નાગરિક",
+     "વૃદ્ધ"
+    ],
+    "pa": [
+     "ਬਜ਼ੁਰਗ",
+     "ਸੀਨੀਅਰ ਸਿਟੀਜ਼ਨ"
+    ],
+    "od": [
+     "ବରିଷ୍ଠ ନାଗରିକ",
+     "ବୃଦ୍ଧ"
+    ]
+   },
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1759358",
+   "verified": true,
+   "checked": "PIB releases (MoSJE), TN social welfare page"
+  },
+  {
+   "id": "pension_central_doppw",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Central Government pensioners: DoPPW 1800-11-1960",
+   "fact": "Central Government pensioners with a pension problem: toll-free 1800-11-1960 (Department of Pension and Pensioners' Welfare) or file a grievance on CPENGRAMS via pgportal.gov.in; information at pensionersportal.gov.in. State government pensioners must use their state's pension office.",
+   "numbers": [
+    "1800-11-1960"
+   ],
+   "urls": [
+    "pensionersportal.gov.in",
+    "pgportal.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "pension",
+     "pensioner",
+     "pension not received",
+     "central government pension",
+     "retired",
+     "family pension",
+     "cpengrams",
+     "jeevan pramaan"
+    ],
+    "hinglish": [
+     "pension",
+     "pension nahi aayi",
+     "pension nahi mili",
+     "pension ruk gayi",
+     "retired",
+     "retire"
+    ],
+    "hi": [
+     "पेंशन",
+     "पेन्शन",
+     "सेवानिवृत्त",
+     "रिटायर",
+     "पारिवारिक पेंशन"
+    ],
+    "mr": [
+     "पेन्शन",
+     "निवृत्तीवेतन",
+     "निवृत्त"
+    ],
+    "bn": [
+     "পেনশন",
+     "অবসর"
+    ],
+    "ta": [
+     "ஓய்வூதிய",
+     "பென்ஷன்"
+    ],
+    "te": [
+     "పింఛన్",
+     "పెన్షన్"
+    ],
+    "kn": [
+     "ಪಿಂಚಣಿ"
+    ],
+    "ml": [
+     "പെൻഷൻ"
+    ],
+    "gu": [
+     "પેન્શન"
+    ],
+    "pa": [
+     "ਪੈਨਸ਼ਨ"
+    ],
+    "od": [
+     "ପେନସନ",
+     "ଭତ୍ତା"
+    ]
+   },
+   "source": "https://pensionersportal.gov.in/ContactUs.aspx",
+   "verified": true,
+   "checked": "pensionersportal/pgportal contact pages; toll-free call centre since June 2019"
+  },
+  {
+   "id": "epfo_14470",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "EPFO (PF) 14470",
+   "fact": "Provident Fund (PF), UAN, PF withdrawal or EPS pension: EPFO helpline 14470 (also 1800-118-005), portal epfindia.gov.in.",
+   "numbers": [
+    "14470",
+    "1800-118-005"
+   ],
+   "urls": [
+    "epfindia.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "epfo",
+     "epf",
+     "provident fund",
+     "pf",
+     "uan",
+     "pf withdrawal",
+     "eps pension",
+     "14470"
+    ],
+    "hinglish": [
+     "pf",
+     "pf ka paisa",
+     "pf nikalna",
+     "uan number",
+     "bhavishya nidhi"
+    ],
+    "hi": [
+     "पीएफ",
+     "भविष्य निधि",
+     "ईपीएफओ",
+     "यूएएन"
+    ],
+    "mr": [
+     "पीएफ",
+     "भविष्य निर्वाह निधी"
+    ],
+    "bn": [
+     "পিএফ",
+     "প্রভিডেন্ট ফান্ড"
+    ],
+    "ta": [
+     "பிஎஃப்",
+     "வருங்கால வைப்பு நிதி"
+    ],
+    "te": [
+     "పీఎఫ్",
+     "భవిష్య నిధి"
+    ],
+    "kn": [
+     "ಪಿಎಫ್",
+     "ಭವಿಷ್ಯ ನಿಧಿ"
+    ],
+    "ml": [
+     "പിഎഫ്",
+     "പ്രൊവിഡന്റ് ഫണ്ട്"
+    ],
+    "gu": [
+     "પીએફ"
+    ],
+    "pa": [
+     "ਪੀਐਫ"
+    ],
+    "od": [
+     "ପିଏଫ"
+    ]
+   },
+   "source": "https://epfindia.gov.in/site_en/Contact_us.php",
+   "verified": true,
+   "checked": "epfindia.gov.in header 'Help Desk/TollFree Number (14470)'; DoT notice maps 14470 to 1800-118-005"
+  },
+  {
+   "id": "ration_onorc_14445",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Ration card / One Nation One Ration Card 14445",
+   "fact": "Ration card help, ration not given, or taking ration in another state (One Nation One Ration Card): helpline 14445 and the Mera Ration app. New ration cards are issued by your state's food and civil supplies department (state portal, CSC or ration office); national info at nfsa.gov.in.",
+   "numbers": [
+    "14445"
+   ],
+   "urls": [
+    "nfsa.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "ration",
+     "ration card",
+     "pds",
+     "fair price shop",
+     "free grain",
+     "one nation one ration card",
+     "onorc",
+     "14445"
+    ],
+    "hinglish": [
+     "ration",
+     "rashan",
+     "ration card",
+     "rashan card",
+     "kotedar",
+     "sasta anaj",
+     "anaaj nahi mila",
+     "ration nahi mila"
+    ],
+    "hi": [
+     "राशन",
+     "राशन कार्ड",
+     "कोटेदार",
+     "अनाज",
+     "सरकारी दुकान"
+    ],
+    "mr": [
+     "रेशन",
+     "रेशन कार्ड",
+     "शिधापत्रिका",
+     "धान्य"
+    ],
+    "bn": [
+     "রেশন",
+     "রেশন কার্ড"
+    ],
+    "ta": [
+     "ரேஷன்",
+     "ரேஷன் கார்டு",
+     "குடும்ப அட்டை",
+     "நியாய விலை"
+    ],
+    "te": [
+     "రేషన్",
+     "రేషన్ కార్డు"
+    ],
+    "kn": [
+     "ಪಡಿತರ",
+     "ರೇಷನ್"
+    ],
+    "ml": [
+     "റേഷൻ"
+    ],
+    "gu": [
+     "રેશન",
+     "રેશનકાર્ડ"
+    ],
+    "pa": [
+     "ਰਾਸ਼ਨ"
+    ],
+    "od": [
+     "ରାସନ",
+     "ରାସନ କାର୍ଡ"
+    ]
+   },
+   "source": "https://dot.gov.in/accessservices/allotment-short-code-14445-helpline-purpose-national-portability-ration-cards",
+   "verified": true,
+   "checked": "DoT short-code allotment; Maharashtra food dept page says 14445 operational for ONORC"
+  },
+  {
+   "id": "voter_1950",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Voter Helpline 1950",
+   "fact": "Voter ID, name in voter list, new voter registration or correction: Voter Helpline 1950, portal voters.eci.gov.in, or the Voter Helpline app (Election Commission of India).",
+   "numbers": [
+    "1950"
+   ],
+   "urls": [
+    "voters.eci.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "voter",
+     "voter id",
+     "epic",
+     "election",
+     "voter list",
+     "vote",
+     "1950"
+    ],
+    "hinglish": [
+     "voter card",
+     "voter id",
+     "matdata",
+     "chunav",
+     "vote dalna",
+     "voter list me naam"
+    ],
+    "hi": [
+     "वोटर",
+     "मतदाता",
+     "मतदाता सूची",
+     "चुनाव",
+     "वोटर आईडी",
+     "मतदाता पहचान पत्र"
+    ],
+    "mr": [
+     "मतदार",
+     "मतदार यादी",
+     "निवडणूक"
+    ],
+    "bn": [
+     "ভোটার",
+     "ভোটার কার্ড",
+     "নির্বাচন"
+    ],
+    "ta": [
+     "வாக்காளர்",
+     "தேர்தல்"
+    ],
+    "te": [
+     "ఓటర్",
+     "ఓటరు",
+     "ఎన్నిక"
+    ],
+    "kn": [
+     "ಮತದಾರ",
+     "ಚುನಾವಣೆ"
+    ],
+    "ml": [
+     "വോട്ടർ",
+     "തിരഞ്ഞെടുപ്പ്"
+    ],
+    "gu": [
+     "મતદાર",
+     "ચૂંટણી"
+    ],
+    "pa": [
+     "ਵੋਟਰ",
+     "ਚੋਣ"
+    ],
+    "od": [
+     "ଭୋଟର",
+     "ନିର୍ବାଚନ"
+    ]
+   },
+   "source": "https://voters.eci.gov.in",
+   "verified": true,
+   "checked": "Election Commission national voter helpline; long-standing"
+  },
+  {
+   "id": "passport_call_centre",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "Passport Seva 1800-258-1800",
+   "fact": "Passport application, status or grievance: Passport Seva national call centre 1800-258-1800 (toll free; agents 8 am to 10 pm, recorded help 24 hours), apply only at passportindia.gov.in or the mPassport Seva app.",
+   "numbers": [
+    "1800-258-1800"
+   ],
+   "urls": [
+    "passportindia.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "passport",
+     "psk",
+     "passport seva"
+    ],
+    "hinglish": [
+     "passport",
+     "paasport",
+     "passport banwana"
+    ],
+    "hi": [
+     "पासपोर्ट"
+    ],
+    "mr": [
+     "पासपोर्ट"
+    ],
+    "bn": [
+     "পাসপোর্ট"
+    ],
+    "ta": [
+     "பாஸ்போர்ட்",
+     "கடவுச்சீட்டு"
+    ],
+    "te": [
+     "పాస్‌పోర్ట్",
+     "పాస్పోర్ట్"
+    ],
+    "kn": [
+     "ಪಾಸ್‌ಪೋರ್ಟ್",
+     "ಪಾಸ್ಪೋರ್ಟ್"
+    ],
+    "ml": [
+     "പാസ്പോർട്ട്"
+    ],
+    "gu": [
+     "પાસપોર્ટ"
+    ],
+    "pa": [
+     "ਪਾਸਪੋਰਟ"
+    ],
+    "od": [
+     "ପାସପୋର୍ଟ"
+    ]
+   },
+   "source": "https://www.passportindia.gov.in/AppOnlineProject/online/callCenter",
+   "verified": true,
+   "checked": "official Passport Seva call-centre page"
+  },
+  {
+   "id": "pmjay_14555",
+   "track": "healthcare",
+   "kind": "helpline",
+   "title": "Ayushman Bharat PM-JAY 14555",
+   "fact": "Ayushman Bharat PM-JAY gives eligible families free hospital treatment up to 5 lakh rupees a year at empanelled hospitals; all citizens aged 70 and above are eligible for the Ayushman Vay Vandana card. Check eligibility or get the Ayushman card at pmjay.gov.in, the Ayushman app, a CSC, or the Ayushman Mitra desk in an empanelled hospital. Helpline 14555 (24x7, toll free).",
+   "numbers": [
+    "14555",
+    "1800-111-565"
+   ],
+   "urls": [
+    "pmjay.gov.in",
+    "beneficiary.nha.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "ayushman",
+     "pmjay",
+     "pm-jay",
+     "health card",
+     "free treatment",
+     "health insurance",
+     "hospital bill",
+     "golden card",
+     "vay vandana",
+     "14555"
+    ],
+    "hinglish": [
+     "ayushman",
+     "aayushman",
+     "ayushman card",
+     "muft ilaj",
+     "free ilaj",
+     "hospital ka kharcha",
+     "golden card",
+     "5 lakh ka ilaj"
+    ],
+    "hi": [
+     "आयुष्मान",
+     "आयुष्मान कार्ड",
+     "मुफ्त इलाज",
+     "मुफ़्त इलाज",
+     "अस्पताल का खर्च",
+     "स्वास्थ्य बीमा",
+     "गोल्डन कार्ड"
+    ],
+    "mr": [
+     "आयुष्मान",
+     "मोफत उपचार",
+     "आरोग्य विमा"
+    ],
+    "bn": [
+     "আয়ুষ্মান",
+     "বিনামূল্যে চিকিৎসা",
+     "স্বাস্থ্য বীমা"
+    ],
+    "ta": [
+     "ஆயுஷ்மான்",
+     "இலவச சிகிச்சை",
+     "மருத்துவ காப்பீடு"
+    ],
+    "te": [
+     "ఆయుష్మాన్",
+     "ఉచిత చికిత్స",
+     "ఆరోగ్య బీమా"
+    ],
+    "kn": [
+     "ಆಯುಷ್ಮಾನ್",
+     "ಉಚಿತ ಚಿಕಿತ್ಸೆ"
+    ],
+    "ml": [
+     "ആയുഷ്മാൻ",
+     "സൗജന്യ ചികിത്സ"
+    ],
+    "gu": [
+     "આયુષ્માન",
+     "મફત સારવાર"
+    ],
+    "pa": [
+     "ਆਯੁਸ਼ਮਾਨ",
+     "ਮੁਫ਼ਤ ਇਲਾਜ"
+    ],
+    "od": [
+     "ଆୟୁଷ୍ମାନ",
+     "ମାଗଣା ଚିକିତ୍ସା"
+    ]
+   },
+   "source": "https://nha.gov.in/img/resources/Ayushman-Mitra-Flyer-english.pdf",
+   "verified": true,
+   "checked": "NHA flyer '24x7 Toll-Free Number 14555'; NHA doc lists 1800-111-565; 5 lakh cover and 70+ Vay Vandana are official scheme terms"
+  },
+  {
+   "id": "telemanas_14416",
+   "track": "healthcare",
+   "kind": "helpline",
+   "title": "Tele-MANAS mental health 14416",
+   "fact": "Stress, anxiety, sadness, exam pressure, addiction or thoughts of self-harm: Tele-MANAS, free 24x7 mental health helpline of the Health Ministry, call 14416 or 1-800-891-4416, in about 20 languages. If someone is in immediate danger call 112.",
+   "numbers": [
+    "14416",
+    "1-800-891-4416",
+    "112"
+   ],
+   "urls": [
+    "telemanas.mohfw.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "mental health",
+     "depression",
+     "anxiety",
+     "stress",
+     "suicide",
+     "self harm",
+     "exam stress",
+     "lonely",
+     "counselling",
+     "addiction",
+     "tele manas",
+     "14416"
+    ],
+    "hinglish": [
+     "tension",
+     "tanav",
+     "depression",
+     "udaas",
+     "mann nahi lagta",
+     "marna chahta",
+     "aatmahatya",
+     "exam ka darr",
+     "nasha",
+     "akela mehsoos"
+    ],
+    "hi": [
+     "मानसिक",
+     "तनाव",
+     "डिप्रेशन",
+     "अवसाद",
+     "चिंता",
+     "आत्महत्या",
+     "उदास",
+     "परीक्षा का डर",
+     "नशा",
+     "अकेलापन"
+    ],
+    "mr": [
+     "मानसिक",
+     "ताण",
+     "नैराश्य",
+     "आत्महत्या",
+     "चिंता"
+    ],
+    "bn": [
+     "মানসিক",
+     "দুশ্চিন্তা",
+     "অবসাদ",
+     "আত্মহত্যা",
+     "মন খারাপ"
+    ],
+    "ta": [
+     "மன அழுத்த",
+     "மனநல",
+     "தற்கொலை",
+     "கவலை"
+    ],
+    "te": [
+     "మానసిక",
+     "ఒత్తిడి",
+     "ఆత్మహత్య",
+     "ఆందోళన"
+    ],
+    "kn": [
+     "ಮಾನಸಿಕ",
+     "ಒತ್ತಡ",
+     "ಆತ್ಮಹತ್ಯೆ"
+    ],
+    "ml": [
+     "മാനസിക",
+     "സമ്മർദ്ദ",
+     "ആത്മഹത്യ",
+     "വിഷാദ"
+    ],
+    "gu": [
+     "માનસિક",
+     "તણાવ",
+     "આત્મહત્યા"
+    ],
+    "pa": [
+     "ਮਾਨਸਿਕ",
+     "ਤਣਾਅ",
+     "ਖੁਦਕੁਸ਼ੀ"
+    ],
+    "od": [
+     "ମାନସିକ",
+     "ଚାପ",
+     "ଆତ୍ମହତ୍ୟା"
+    ]
+   },
+   "source": "https://telemanas.mohfw.gov.in/home",
+   "verified": true,
+   "checked": "MoHFW PIB releases, JIPMER/IITK pages; 14416 short code is the reliable form"
+  },
+  {
+   "id": "jan_aushadhi",
+   "track": "healthcare",
+   "kind": "helpline",
+   "title": "PM Jan Aushadhi (cheap generic medicines)",
+   "fact": "Low-cost generic medicines at Jan Aushadhi Kendras; find the nearest store with the Janaushadhi Sugam app or janaushadhi.gov.in; toll-free helpline 1800-180-8080.",
+   "numbers": [
+    "1800-180-8080"
+   ],
+   "urls": [
+    "janaushadhi.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "jan aushadhi",
+     "generic medicine",
+     "cheap medicine",
+     "medicine expensive",
+     "medical store",
+     "janaushadhi"
+    ],
+    "hinglish": [
+     "jan aushadhi",
+     "sasti dawai",
+     "sasti dawa",
+     "dawai mehngi",
+     "dawa mehngi",
+     "generic dawai"
+    ],
+    "hi": [
+     "जन औषधि",
+     "जनऔषधि",
+     "सस्ती दवा",
+     "सस्ती दवाई",
+     "दवा महंगी",
+     "जेनेरिक दवा"
+    ],
+    "mr": [
+     "जन औषधी",
+     "स्वस्त औषध"
+    ],
+    "bn": [
+     "জন ঔষধি",
+     "সস্তা ওষুধ"
+    ],
+    "ta": [
+     "ஜன் ஔஷதி",
+     "மலிவு மருந்து"
+    ],
+    "te": [
+     "జన ఔషధి",
+     "చౌక మందులు"
+    ],
+    "kn": [
+     "ಜನ ಔಷಧಿ"
+    ],
+    "ml": [
+     "ജൻ ഔഷധി"
+    ],
+    "gu": [
+     "જન ઔષધિ"
+    ],
+    "pa": [
+     "ਜਨ ਔਸ਼ਧੀ"
+    ],
+    "od": [
+     "ଜନ ଔଷଧି"
+    ]
+   },
+   "source": "https://www.india.gov.in/spotlight/pradhan-mantri-bhartiya-janaushadhi-pariyojana",
+   "verified": true,
+   "checked": "india.gov.in spotlight and PMBI pages list 1800-180-8080"
+  },
+  {
+   "id": "health_104",
+   "track": "healthcare",
+   "kind": "helpline",
+   "title": "State health information line 104",
+   "fact": "Many states run 104 as a health advice/information line; availability varies by state.",
+   "numbers": [
+    "104"
+   ],
+   "urls": [],
+   "aliases": {
+    "en": [
+     "104",
+     "health advice line"
+    ],
+    "hinglish": [
+     "doctor se salah phone"
+    ],
+    "hi": [
+     "स्वास्थ्य सलाह"
+    ]
+   },
+   "source": "",
+   "verified": false,
+   "note": "state-run, not confirmed nationally this session"
+  },
+  {
+   "id": "aids_1097",
+   "track": "healthcare",
+   "kind": "helpline",
+   "title": "National AIDS helpline 1097",
+   "fact": "National AIDS helpline (NACO) 1097 for HIV/AIDS information and counselling.",
+   "numbers": [
+    "1097"
+   ],
+   "urls": [
+    "naco.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "hiv",
+     "aids",
+     "1097"
+    ],
+    "hinglish": [
+     "hiv",
+     "aids"
+    ],
+    "hi": [
+     "एचआईवी",
+     "एड्स"
+    ],
+    "bn": [
+     "এইচআইভি",
+     "এইডস"
+    ],
+    "ta": [
+     "எச்ஐவி",
+     "எய்ட்ஸ்"
+    ]
+   },
+   "source": "https://naco.gov.in",
+   "verified": false,
+   "note": "believed correct but not web-checked this session"
+  },
+  {
+   "id": "kisan_call_centre",
+   "track": "small_business",
+   "kind": "helpline",
+   "title": "Kisan Call Centre 1800-180-1551",
+   "fact": "Farmers' questions on crops, pests, seeds, fertiliser, weather, animals or farm schemes: Kisan Call Centre 1800-180-1551 (toll free, 6 am to 10 pm, every day), answered by agriculture graduates in local languages.",
+   "numbers": [
+    "1800-180-1551"
+   ],
+   "urls": [
+    "mkisan.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "farmer",
+     "farming",
+     "crop",
+     "pest",
+     "seeds",
+     "fertiliser",
+     "fertilizer",
+     "kisan call centre",
+     "agriculture",
+     "crop disease",
+     "cattle"
+    ],
+    "hinglish": [
+     "kisan",
+     "kheti",
+     "fasal",
+     "fasal me keede",
+     "keeda",
+     "beej",
+     "khaad",
+     "pashu",
+     "mausam"
+    ],
+    "hi": [
+     "किसान",
+     "खेती",
+     "फसल",
+     "कीड़े",
+     "कीट",
+     "बीज",
+     "खाद",
+     "कृषि",
+     "पशु"
+    ],
+    "mr": [
+     "शेतकरी",
+     "शेती",
+     "पीक",
+     "कीड",
+     "बियाणे",
+     "खत"
+    ],
+    "bn": [
+     "কৃষক",
+     "চাষ",
+     "ফসল",
+     "পোকা",
+     "সার",
+     "বীজ"
+    ],
+    "ta": [
+     "விவசாய",
+     "பயிர்",
+     "பூச்சி",
+     "உரம்",
+     "விதை"
+    ],
+    "te": [
+     "రైతు",
+     "వ్యవసాయ",
+     "పంట",
+     "పురుగు",
+     "ఎరువు",
+     "విత్తన"
+    ],
+    "kn": [
+     "ರೈತ",
+     "ಕೃಷಿ",
+     "ಬೆಳೆ",
+     "ಕೀಟ",
+     "ಗೊಬ್ಬರ"
+    ],
+    "ml": [
+     "കർഷക",
+     "കൃഷി",
+     "വിള",
+     "കീട",
+     "വളം"
+    ],
+    "gu": [
+     "ખેડૂત",
+     "ખેતી",
+     "પાક",
+     "જીવાત",
+     "ખાતર"
+    ],
+    "pa": [
+     "ਕਿਸਾਨ",
+     "ਖੇਤੀ",
+     "ਫ਼ਸਲ",
+     "ਫਸਲ",
+     "ਕੀੜੇ",
+     "ਖਾਦ"
+    ],
+    "od": [
+     "କୃଷକ",
+     "ଚାଷ",
+     "ଫସଲ",
+     "ପୋକ",
+     "ସାର"
+    ]
+   },
+   "source": "https://mkisan.gov.in/Home/AboutKCC",
+   "verified": true,
+   "checked": "ICAR notice, Lok Sabha answers (6 AM-10 PM, 7 days)"
+  },
+  {
+   "id": "pm_kisan",
+   "track": "small_business",
+   "kind": "helpline",
+   "title": "PM-KISAN income support",
+   "fact": "PM-KISAN pays eligible land-holding farmer families 6000 rupees a year in three instalments into their bank account; e-KYC is compulsory. Check status, do e-KYC or register at pmkisan.gov.in or a CSC. Helpline 155261 or 1800-115-526 (toll free).",
+   "numbers": [
+    "155261",
+    "1800-115-526"
+   ],
+   "urls": [
+    "pmkisan.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "pm kisan",
+     "pm-kisan",
+     "kisan samman nidhi",
+     "6000",
+     "instalment",
+     "installment",
+     "kisan nidhi"
+    ],
+    "hinglish": [
+     "pm kisan",
+     "kisan samman",
+     "kisan nidhi",
+     "kisht nahi aayi",
+     "kist nahi aayi",
+     "2000 nahi aaye",
+     "6000 rupaye"
+    ],
+    "hi": [
+     "पीएम किसान",
+     "किसान सम्मान निधि",
+     "किस्त",
+     "किसान निधि"
+    ],
+    "mr": [
+     "पीएम किसान",
+     "किसान सन्मान निधी",
+     "हप्ता"
+    ],
+    "bn": [
+     "পিএম কিষাণ",
+     "কিষাণ সম্মান নিধি",
+     "কিস্তি"
+    ],
+    "ta": [
+     "பிஎம் கிசான்",
+     "கிசான் சம்மான்"
+    ],
+    "te": [
+     "పీఎం కిసాన్",
+     "కిసాన్ సమ్మాన్"
+    ],
+    "kn": [
+     "ಪಿಎಂ ಕಿಸಾನ್",
+     "ಕಿಸಾನ್ ಸಮ್ಮಾನ್"
+    ],
+    "ml": [
+     "പിഎം കിസാൻ",
+     "കിസാൻ സമ്മാൻ"
+    ],
+    "gu": [
+     "પીએમ કિસાન",
+     "કિસાન સન્માન"
+    ],
+    "pa": [
+     "ਪੀਐਮ ਕਿਸਾਨ",
+     "ਕਿਸਾਨ ਸਨਮਾਨ",
+     "ਕਿਸ਼ਤ"
+    ],
+    "od": [
+     "ପିଏମ କିଷାନ",
+     "କିଷାନ ସମ୍ମାନ"
+    ]
+   },
+   "source": "https://pmkisan.gov.in",
+   "verified": true,
+   "checked": "155261 and 1800115526 consistent across several sources; landline numbers conflicted so left out"
+  },
+  {
+   "id": "lpg_1906",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "LPG gas leak emergency 1906",
+   "fact": "LPG gas leak: call 1906 (LPG emergency helpline, 24x7). Turn off the regulator, do not switch lights or fans on or off, open doors and windows.",
+   "numbers": [
+    "1906"
+   ],
+   "urls": [
+    "mopng.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "gas leak",
+     "lpg",
+     "cylinder leak",
+     "gas smell",
+     "1906"
+    ],
+    "hinglish": [
+     "gas leak",
+     "gas ki smell",
+     "cylinder leak",
+     "gas ki badbu",
+     "silendar"
+    ],
+    "hi": [
+     "गैस लीक",
+     "गैस रिसाव",
+     "सिलेंडर",
+     "गैस की बदबू",
+     "एलपीजी"
+    ],
+    "mr": [
+     "गॅस गळती",
+     "सिलेंडर"
+    ],
+    "bn": [
+     "গ্যাস লিক",
+     "সিলিন্ডার"
+    ],
+    "ta": [
+     "எரிவாயு கசிவு",
+     "சிலிண்டர்",
+     "கேஸ் லீக்"
+    ],
+    "te": [
+     "గ్యాస్ లీక్",
+     "సిలిండర్"
+    ],
+    "kn": [
+     "ಗ್ಯಾಸ್ ಸೋರಿಕೆ",
+     "ಸಿಲಿಂಡರ್"
+    ],
+    "ml": [
+     "ഗ്യാസ് ചോർച്ച",
+     "സിലിണ്ടർ"
+    ],
+    "gu": [
+     "ગેસ લીક",
+     "સિલિન્ડર"
+    ],
+    "pa": [
+     "ਗੈਸ ਲੀਕ",
+     "ਸਿਲੰਡਰ"
+    ],
+    "od": [
+     "ଗ୍ୟାସ ଲିକ",
+     "ସିଲିଣ୍ଡର"
+    ]
+   },
+   "source": "https://mopng.gov.in",
+   "verified": true,
+   "checked": "national LPG emergency short code of oil marketing companies (MoPNG); well established"
+  },
+  {
+   "id": "rail_madad_139",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "Rail Madad 139",
+   "fact": "Train enquiry, complaint or help during a rail journey (security, medical, cleanliness): call 139 or use Rail Madad (railmadad.indianrailways.gov.in).",
+   "numbers": [
+    "139"
+   ],
+   "urls": [
+    "railmadad.indianrailways.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "train",
+     "railway",
+     "rail madad",
+     "pnr",
+     "ticket train",
+     "139"
+    ],
+    "hinglish": [
+     "train",
+     "railway",
+     "rail",
+     "pnr",
+     "train me"
+    ],
+    "hi": [
+     "ट्रेन",
+     "रेल",
+     "रेलवे",
+     "रेलगाड़ी"
+    ],
+    "mr": [
+     "रेल्वे",
+     "ट्रेन"
+    ],
+    "bn": [
+     "ট্রেন",
+     "রেল"
+    ],
+    "ta": [
+     "ரயில்",
+     "தொடர்வண்டி"
+    ],
+    "te": [
+     "రైలు",
+     "రైల్వే"
+    ],
+    "kn": [
+     "ರೈಲು",
+     "ರೈಲ್ವೆ"
+    ],
+    "ml": [
+     "ട്രെയിൻ",
+     "റെയിൽ"
+    ],
+    "gu": [
+     "ટ્રેન",
+     "રેલવે"
+    ],
+    "pa": [
+     "ਰੇਲ",
+     "ਟ੍ਰੇਨ"
+    ],
+    "od": [
+     "ଟ୍ରେନ",
+     "ରେଳ"
+    ]
+   },
+   "source": "https://railmadad.indianrailways.gov.in",
+   "verified": true,
+   "checked": "Indian Railways integrated helpline 139; well established"
+  },
+  {
+   "id": "highway_1033",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "National Highway helpline 1033",
+   "fact": "Accident, breakdown or problem on a National Highway: NHAI helpline 1033 (24x7). For injuries also call 108 or 112.",
+   "numbers": [
+    "1033",
+    "108",
+    "112"
+   ],
+   "urls": [
+    "nhai.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "highway",
+     "national highway",
+     "toll plaza",
+     "fastag",
+     "breakdown",
+     "1033"
+    ],
+    "hinglish": [
+     "highway",
+     "haiwe",
+     "toll",
+     "gaadi kharab highway",
+     "fastag"
+    ],
+    "hi": [
+     "हाईवे",
+     "राजमार्ग",
+     "टोल",
+     "फास्टैग"
+    ],
+    "mr": [
+     "महामार्ग",
+     "टोल"
+    ],
+    "bn": [
+     "হাইওয়ে",
+     "মহাসড়ক",
+     "টোল"
+    ],
+    "ta": [
+     "நெடுஞ்சாலை",
+     "சுங்கச்சாவடி"
+    ],
+    "te": [
+     "హైవే",
+     "జాతీయ రహదారి",
+     "టోల్"
+    ],
+    "kn": [
+     "ಹೆದ್ದಾರಿ",
+     "ಟೋಲ್"
+    ],
+    "ml": [
+     "ദേശീയപാത",
+     "ഹൈവേ",
+     "ടോൾ"
+    ],
+    "gu": [
+     "હાઇવે",
+     "ધોરીમાર્ગ"
+    ],
+    "pa": [
+     "ਹਾਈਵੇ"
+    ],
+    "od": [
+     "ରାଜପଥ",
+     "ହାଇୱେ"
+    ]
+   },
+   "source": "https://nhai.gov.in",
+   "verified": true,
+   "checked": "NHAI national highway helpline 1033; well established"
+  },
+  {
+   "id": "rbi_14448",
+   "track": "everyday",
+   "kind": "helpline",
+   "title": "RBI complaints (bank ombudsman) 14448",
+   "fact": "Bank, NBFC, loan app or digital payment complaint not solved by the bank: first complain to the bank, then file with the RBI Ombudsman at cms.rbi.org.in or call RBI's contact centre 14448. For fraud where money was taken, call 1930 first.",
+   "numbers": [
+    "14448",
+    "1930"
+   ],
+   "urls": [
+    "cms.rbi.org.in"
+   ],
+   "aliases": {
+    "en": [
+     "bank complaint",
+     "rbi",
+     "ombudsman",
+     "loan app",
+     "bank not responding",
+     "atm",
+     "credit card",
+     "14448",
+     "upi refund",
+     "failed transaction",
+     "refund not received",
+     "money deducted",
+     "upi complaint",
+     "bank refund"
+    ],
+    "hinglish": [
+     "bank ki shikayat",
+     "bank wale",
+     "rbi",
+     "loan app",
+     "bank sun nahi raha",
+     "atm se paise nahi nikle",
+     "upi refund",
+     "paise kat gaye",
+     "paisa kat gaya",
+     "refund nahi aaya",
+     "transaction fail"
+    ],
+    "hi": [
+     "बैंक की शिकायत",
+     "बैंक",
+     "आरबीआई",
+     "लोकपाल",
+     "लोन ऐप",
+     "एटीएम",
+     "रिफंड",
+     "पैसे कट गए",
+     "पैसा कट गया",
+     "यूपीआई",
+     "ट्रांजैक्शन फेल"
+    ],
+    "mr": [
+     "बँक तक्रार",
+     "बँक",
+     "आरबीआय"
+    ],
+    "bn": [
+     "ব্যাংক",
+     "আরবিআই"
+    ],
+    "ta": [
+     "வங்கி",
+     "ஆர்பிஐ"
+    ],
+    "te": [
+     "బ్యాంక్",
+     "ఆర్బీఐ"
+    ],
+    "kn": [
+     "ಬ್ಯಾಂಕ್",
+     "ಆರ್‌ಬಿಐ"
+    ],
+    "ml": [
+     "ബാങ്ക്",
+     "ആർബിഐ"
+    ],
+    "gu": [
+     "બેંક",
+     "આરબીઆઈ"
+    ],
+    "pa": [
+     "ਬੈਂਕ",
+     "ਆਰਬੀਆਈ"
+    ],
+    "od": [
+     "ବ୍ୟାଙ୍କ",
+     "ଆରବିଆଇ"
+    ]
+   },
+   "source": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153",
+   "verified": true,
+   "checked": "RBI FAQ and RBI Kehta Hai pages: cms.rbi.org.in and 14448 (hours conflict across sources, so left out)"
+  },
+  {
+   "id": "msme_udyami_helpline",
+   "track": "small_business",
+   "kind": "helpline",
+   "title": "MSME Udyami helpline",
+   "fact": "Ministry of MSME Udyami helpline 1800-180-6763 for entrepreneurs' questions.",
+   "numbers": [
+    "1800-180-6763"
+   ],
+   "urls": [
+    "champions.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "msme helpline",
+     "udyami helpline"
+    ],
+    "hinglish": [
+     "msme helpline"
+    ],
+    "hi": [
+     "एमएसएमई हेल्पलाइन"
+    ]
+   },
+   "source": "https://champions.gov.in",
+   "verified": false,
+   "note": "only an old (2010) source and an MSME listing found; current status unconfirmed"
+  },
+  {
+   "id": "disaster_1078",
+   "track": "civic",
+   "kind": "helpline",
+   "title": "Disaster helpline 1078",
+   "fact": "NDMA/state disaster control rooms use 1078 in many places.",
+   "numbers": [
+    "1078"
+   ],
+   "urls": [
+    "ndma.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "flood",
+     "cyclone",
+     "earthquake",
+     "disaster"
+    ],
+    "hinglish": [
+     "baadh",
+     "toofan",
+     "bhukamp"
+    ],
+    "hi": [
+     "बाढ़",
+     "तूफान",
+     "भूकंप",
+     "आपदा"
+    ]
+   },
+   "source": "https://ndma.gov.in",
+   "verified": false,
+   "note": "not web-checked this session; tell user to call 112 in a disaster"
+  },
+  {
+   "id": "pmfby_14447",
+   "track": "small_business",
+   "kind": "helpline",
+   "title": "Crop insurance PMFBY / Krishi Rakshak 14447",
+   "fact": "Crop insurance (Pradhan Mantri Fasal Bima Yojana) claim or complaint: report crop loss quickly (insurers ask within 72 hours) to the Krishi Rakshak helpline 14447, your bank branch or the agriculture office; enrol or track at pmfby.gov.in.",
+   "numbers": [
+    "14447"
+   ],
+   "urls": [
+    "pmfby.gov.in"
+   ],
+   "aliases": {
+    "en": [
+     "crop insurance",
+     "fasal bima",
+     "pmfby",
+     "crop loss",
+     "crop damage",
+     "hailstorm",
+     "insurance claim crop"
+    ],
+    "hinglish": [
+     "fasal bima",
+     "fasal ka bima",
+     "fasal kharab",
+     "fasal barbad",
+     "ola gira",
+     "bima claim",
+     "fasal nuksan"
+    ],
+    "hi": [
+     "फसल बीमा",
+     "बीमा क्लेम",
+     "फसल खराब",
+     "फसल बर्बाद",
+     "ओलावृष्टि",
+     "फसल नुकसान"
+    ],
+    "mr": [
+     "पीक विमा",
+     "पीक नुकसान"
+    ],
+    "bn": [
+     "ফসল বীমা",
+     "শস্য বীমা"
+    ],
+    "ta": [
+     "பயிர் காப்பீடு"
+    ],
+    "te": [
+     "పంట బీమా"
+    ],
+    "kn": [
+     "ಬೆಳೆ ವಿಮೆ"
+    ],
+    "ml": [
+     "വിള ഇൻഷുറൻസ്"
+    ],
+    "gu": [
+     "પાક વીમો"
+    ],
+    "pa": [
+     "ਫ਼ਸਲ ਦਾ ਬੀਮਾ",
+     "ਫਸਲ ਬੀਮਾ",
+     "ਫ਼ਸਲ ਬੀਮਾ",
+     "ਬੀਮਾ ਕਲੇਮ"
+    ],
+    "od": [
+     "ଫସଲ ବୀମା"
+    ]
+   },
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2004173",
+   "verified": true,
+   "checked": "PIB Feb 2024 launch of Krishi Rakshak Portal & Helpline 14447; DoT CLI notice; 72 h from insurer docs"
+  }
+ ]
+}

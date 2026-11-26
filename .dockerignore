@@ -1,0 +1,15 @@
+.env
+env/
+env-ocr/
+models/
+tools/
+samples/
+data/
+vision/
+**/__pycache__
+*.pyc
+*.wav
+*.bak*
+*_CONTEXT.md
+NOTES_*.md
+.git

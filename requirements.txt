@@ -1,0 +1,27 @@
+# App runtime (CPU). torch is installed separately in the Dockerfile from the CPU index.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+python-dotenv==1.2.4
+httpx==0.28.1
+pydantic==2.14.4
+numpy==2.4.6
+pillow==13.0.0
+# speech-to-text (offline)
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+av==18.1.1
+# text-to-speech (offline): Kokoro-82M, Hindi + English
+kokoro==0.9.4
+misaki==0.9.4
+soundfile==0.14.0
+espeakng-loader==0.2.4
+phonemizer-fork==3.3.2
+transformers==4.46.1
+tokenizers==0.20.3
+spacy==3.8.18
+num2words==0.5.14
+loguru==0.8.0
+# optional cloud providers (only used when a key is set)
+groq==1.7.0
+google-genai==3.6.1

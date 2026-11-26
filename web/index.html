@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolo Khata</title>
+<style>
+  :root { --bg:#f7f5f0; --fg:#1d1b18; --muted:#6b665e; --card:#fff; --accent:#e4572e; --me:#fde7dc; --ok:#2e8b57; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151413; --fg:#f2efe9; --muted:#a39d93; --card:#211f1d; --accent:#ff7a50; --me:#3a2620; --ok:#5cc98d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 18px/1.5 system-ui, "Noto Sans Devanagari", sans-serif; background:var(--bg); color:var(--fg);
+         display:flex; flex-direction:column; height:100dvh; }
+  header { padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  header b { font-size:20px; }
+  .mode { display:flex; background:var(--card); border-radius:999px; padding:3px; font-size:14px; }
+  .mode button { border:0; background:none; color:var(--muted); padding:6px 12px; border-radius:999px; cursor:pointer; font:inherit; }
+  .mode button.on { background:var(--accent); color:#fff; }
+  #log { flex:1; overflow-y:auto; padding:0 16px; display:flex; flex-direction:column; gap:10px; }
+  .msg { padding:10px 14px; border-radius:16px; max-width:85%; background:var(--card); white-space:pre-wrap; }
+  .me { align-self:flex-end; background:var(--me); }
+  .cut { opacity:.55; }
+  .meta { font-size:12px; color:var(--muted); margin-top:4px; }
+  footer { padding:16px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  #mic { width:96px; height:96px; border-radius:50%; border:none; background:var(--accent); color:#fff;
+         font-size:40px; cursor:pointer; touch-action:none; transition:transform .1s, box-shadow .15s; }
+  #mic.listening { box-shadow:0 0 0 10px color-mix(in srgb, var(--ok) 25%, transparent); background:var(--ok); }
+  #mic.hearing { transform:scale(1.15); box-shadow:0 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent); }
+  #status { color:var(--muted); font-size:15px; min-height:1.5em; text-align:center; }
+  #banner { display:none; margin:0 16px 8px; padding:8px 12px; border-radius:12px; font-size:13px;
+            background:color-mix(in srgb, var(--accent) 12%, var(--card)); color:var(--fg); }
+  #khata { margin:0 16px 8px; padding:10px 12px; border-radius:16px; background:var(--card); }
+  .kpis { display:flex; gap:8px; }
+  .kpi { flex:1; text-align:center; padding:6px 4px; border-radius:12px; background:var(--bg); }
+  .kpi b { display:block; font-size:20px; } .kpi span { font-size:12px; color:var(--muted); }
+  #cust { margin-top:8px; max-height:24vh; overflow-y:auto; }
+  #cust.closed { display:none; }
+  .crow { display:flex; justify-content:space-between; padding:6px 2px; border-bottom:1px solid var(--bg); font-size:16px; }
+  .due { color:var(--accent); font-weight:600; } .adv { color:var(--ok); font-weight:600; }
+  #pend { display:none; margin-top:8px; padding:6px 10px; border-radius:10px; font-size:14px;
+          background:color-mix(in srgb, #f5b700 22%, var(--card)); }
+  #ktoggle { border:0; background:none; color:var(--muted); font:inherit; font-size:13px; cursor:pointer; padding:4px 0 0; }
+  .wa { display:inline-block; margin-top:8px; padding:8px 14px; border-radius:999px; background:#25D366;
+        color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <b>🎙️ Bolo Khata</b>
+  <div class="mode" role="tablist">
+    <button id="mHands" class="on">Hands-free</button>
+    <button id="mHold">Hold to talk</button>
+  </div>
+</header>
+<div id="banner"></div>
+<section id="khata" aria-label="Khata">
+  <div class="kpis">
+    <div class="kpi"><b id="kDue">₹0</b><span>कुल बाकी · Total due</span></div>
+    <div class="kpi"><b id="kGiven">₹0</b><span>आज उधार · Credit today</span></div>
+    <div class="kpi"><b id="kPaid">₹0</b><span>आज जमा · Paid today</span></div>
+  </div>
+  <div id="pend"></div>
+  <button id="ktoggle">▾ ग्राहक · Customers (0)</button>
+  <div id="cust"></div>
+</section>
+<div id="log"></div>
+<footer>
+  <button id="mic" aria-label="Start">▶️</button>
+  <div id="status">शुरू करने के लिए दबाएँ · Tap to start</div>
+</footer>
+
+<script src="/static/vendor/ort.wasm.min.js"></script>
+<script src="/static/vendor/bundle.min.js"></script>
+<script>
+// ---------------- state ----------------
+const $ = id => document.getElementById(id);
+const mic = $('mic'), log = $('log'), status = $('status');
+const TTS_BUDGET_MS = 2500, TURN_TIMEOUT_MS = 25000, TTS_TIMEOUT_MS = 15000;
+const IDLE = 'बोलिए, मैं सुन रहा हूँ · Speak, I\'m listening';
+let mode = 'hands', micVad = null, started = false;
+let history = [];
+// Each phone/browser gets its own shop ledger (kept across reloads).
+const SHOP_ID = (() => {
+  try { let id = localStorage.getItem('shop_id');
+        if (!id) { id = 'shop_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('shop_id', id); }
+        return id; } catch { return 'demo'; }
+})();
+let turn = 0;               // bumps on every new user utterance; stale work checks it and stops
+let turnAbort = null;       // aborts in-flight network for the current turn
+let speaking = false, currentAudio = null;
+
+function add(text, me, meta) {
+  const d = document.createElement('div');
+  d.className = 'msg' + (me ? ' me' : '');
+  d.textContent = text;
+  const m = document.createElement('div'); m.className = 'meta'; m.textContent = meta || '';
+  d.appendChild(m);
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+  return d;
+}
+function setText(bubble, text) { bubble.firstChild.nodeValue = text; log.scrollTop = log.scrollHeight; }
+const sec = t => ((performance.now() - t) / 1000).toFixed(1);
+
+// ---------------- barge-in ----------------
+// The user started talking: stop the bot mid-sentence and drop the rest of its reply.
+function bargeIn() {
+  turn++;
+  if (turnAbort) turnAbort.abort();
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (speaking && lastBotBubble) lastBotBubble.classList.add('cut');
+  setSpeaking(false);
+}
+function setSpeaking(on) {
+  speaking = on;
+  // While the bot talks, the phone speaker leaks into the mic. Demand a clearer voice to count as
+  // an interruption, so the bot doesn't interrupt itself. (Headphones make this a non-issue.)
+  if (micVad) micVad.setOptions(on ? { positiveSpeechThreshold: 0.85, minSpeechMs: 300 }
+                              : { positiveSpeechThreshold: 0.5, minSpeechMs: 150 });
+}
+
+// ---------------- audio helpers ----------------
+function wavFromFloat32(samples, sr = 16000) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 0x7fff, true);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+let voices = [];
+function loadVoices() { voices = speechSynthesis.getVoices(); }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function voiceFor(lang) {
+  if (!lang || !voices.length) return null;
+  const want = lang.toLowerCase(), base = want.split('-')[0];
+  return voices.find(v => v.lang.toLowerCase().replace('_', '-') === want)
+      || voices.find(v => v.lang.toLowerCase().startsWith(base + '-') || v.lang.toLowerCase() === base) || null;
+}
+
+function playOne(a, text, phoneVoice, myTurn) {
+  return new Promise(res => {
+    if (myTurn !== turn) return res();
+    if (a.audio_b64) {
+      const el = new Audio(`data:${a.mime};base64,${a.audio_b64}`);
+      currentAudio = el;
+      el.onended = el.onerror = el.onpause = () => { if (currentAudio === el) currentAudio = null; res(); };
+      el.play().catch(res);
+    } else if (phoneVoice) {
+      const u = new SpeechSynthesisUtterance(text); u.voice = phoneVoice; u.lang = phoneVoice.lang;
+      u.onend = u.onerror = res; speechSynthesis.speak(u);
+    } else res();
+  });
+}
+
+function fetchTTS(text, lang, signal) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), TTS_TIMEOUT_MS);
+  signal.addEventListener('abort', () => c.abort());
+  return fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                             body: JSON.stringify({ text, lang }), signal: c.signal })
+    .then(r => r.json()).catch(() => ({ audio_b64: null })).finally(() => clearTimeout(t));
+}
+
+// ---------------- one conversational turn (streaming) ----------------
+let lastBotBubble = null;
+let lastLang = '';                       // language of the previous turn (pins STT for very short replies)
+async function sendTurn(blob, filename, dur = 0) {
+  bargeIn();                              // anything still playing belongs to the old turn
+  const myTurn = turn, ctrl = new AbortController(); turnAbort = ctrl;
+  const killer = setTimeout(() => ctrl.abort(), TURN_TIMEOUT_MS);
+  const t0 = performance.now();
+  status.textContent = 'सोच रहा हूँ… Thinking…';
+
+  const fd = new FormData();
+  fd.append('audio', blob, filename);
+  fd.append('history', JSON.stringify(history));
+  fd.append('shop', SHOP_ID);
+  fd.append('lang_hint', lastLang);
+  fd.append('dur', String(dur));
+
+  let me = null, bot = null, lang = 'hi-IN', firstSound = null, text = '', meta = '';
+  const queue = [];                       // [{text, job}] in order
+  let streamDone = false, wake = null;
+  const notify = () => { if (wake) { wake(); wake = null; } };
+
+  // Player: plays queued chunks in order as soon as each one's audio is ready.
+  const player = (async () => {
+    let i = 0, switched = false, phoneVoice = null;
+    while (true) {
+      if (myTurn !== turn) return;
+      if (i >= queue.length) {
+        if (streamDone) break;
+        await new Promise(r => (wake = r));
+        continue;
+      }
+      if (i === 0) phoneVoice = voiceFor(lang);
+      const item = queue[i++];
+      let a;
+      if (switched) a = { audio_b64: null };
+      else a = phoneVoice
+        ? await Promise.race([item.job, new Promise(r => setTimeout(() => r({ audio_b64: null }), TTS_BUDGET_MS))])
+        : await item.job;
+      if (myTurn !== turn) return;
+      if (!a.audio_b64 && phoneVoice) switched = true;
+      if (firstSound === null) { firstSound = sec(t0); setSpeaking(true); status.textContent = 'बोल रहा हूँ… (बीच में बोल सकते हैं) · Speaking… (interrupt anytime)'; }
+      await playOne(a, item.text, phoneVoice, myTurn);
+    }
+  })();
+
+  try {
+    const r = await fetch('/api/turn_stream', { method: 'POST', body: fd, signal: ctrl.signal });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let pending = '';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      pending += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = pending.indexOf('\n')) >= 0) {
+        const line = pending.slice(0, nl).trim(); pending = pending.slice(nl + 1);
+        if (!line) continue;
+        const ev = JSON.parse(line);
+        if (myTurn !== turn) return;
+        if (ev.type === 'heard') {
+          if (!ev.transcript) {   // nothing usable heard: the server asks again; show and play that
+            status.textContent = 'कुछ सुनाई नहीं दिया · Didn\'t catch that';
+            lang = ev.lang || lang; bot = lastBotBubble = add('…', false); meta = 'no speech'; continue;
+          }
+          lang = ev.lang; lastLang = ev.lang; me = add(ev.transcript, true);
+          bot = lastBotBubble = add('…', false); meta = `${lang} · stt ${ev.stt} ${ev.stt_sec}s`;
+        } else if (ev.type === 'chunk') {
+          text += (text ? ' ' : '') + ev.text; setText(bot, text);
+          queue.push({ text: ev.text, job: fetchTTS(ev.text, lang, ctrl.signal) }); notify();
+        } else if (ev.type === 'done') {
+          if (bot && me) {
+            history.push({ role: 'user', content: me.firstChild.nodeValue }, { role: 'assistant', content: ev.reply });
+            meta += ` · llm ${ev.llm} first ${ev.llm_first_chunk_sec}s`;
+          }
+        } else if (ev.type === 'tool') {  // a real tool ran on the server (ledger / reminder / calc)
+          meta += ` · tool ${ev.name} ${ev.result && ev.result.ok ? 'ok' : 'failed'}`;
+          if (ev.result && ev.result.whatsapp_url && bot) {   // payment reminder: one tap to send on WhatsApp
+            const a = document.createElement('a'); a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener';
+            a.href = ev.result.whatsapp_url; a.textContent = '📲 WhatsApp पर भेजें · Send';
+            bot.insertBefore(a, bot.querySelector('.meta'));
+          }
+          if (window.refreshKhata) window.refreshKhata();
+        } else if (ev.type === 'error') throw new Error(ev.detail);
+      }
+    }
+  } catch (err) {
+    if (myTurn === turn) status.textContent = err.name === 'AbortError'
+      ? 'नेटवर्क धीमा है, फिर से बोलें · Timed out, try again' : 'Error: ' + err.message;
+  } finally {
+    clearTimeout(killer);
+    streamDone = true; notify();
+  }
+  await player;
+  if (myTurn !== turn) return;            // interrupted: the new turn owns the UI now
+  if (bot) bot.querySelector('.meta').textContent = `${meta} · first sound ${firstSound ?? '-'}s`;
+  refreshKhata();
+  setSpeaking(false);
+  status.textContent = mode === 'hands' ? IDLE : 'दबाकर रखें और बोलें · Hold and speak';
+}
+
+// ---------------- hands-free (VAD) ----------------
+const vadLib = window.vad;   // library global from bundle.min.js
+function vadOptions() {
+  return {
+    baseAssetPath: '/static/vendor/', onnxWASMBasePath: '/static/vendor/', model: 'legacy',
+    getStream: () => navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }),
+    positiveSpeechThreshold: 0.5, negativeSpeechThreshold: 0.35, minSpeechMs: 150,
+    redemptionMs: 600, preSpeechPadMs: 300,
+    onSpeechStart: () => { mic.classList.add('hearing'); if (speaking) bargeIn(); status.textContent = 'सुन रहा हूँ… Listening…'; },
+    onVADMisfire: () => { mic.classList.remove('hearing'); if (!speaking) status.textContent = IDLE; },
+    onSpeechEnd: audio => { mic.classList.remove('hearing'); sendTurn(wavFromFloat32(audio), 'speech.wav', audio.length / 16000); },
+  };
+}
+async function enableHands() {
+  status.textContent = 'माइक चालू हो रहा है… Starting mic…';
+  try { micVad = await vadLib.MicVAD.new(vadOptions()); }
+  catch (e) { micVad = null; status.textContent = 'Mic error: ' + e.message; return; }
+  await micVad.start();
+  mic.classList.add('listening'); mic.textContent = '🎙️'; status.textContent = IDLE;
+}
+async function disableHands() { if (micVad) { await micVad.destroy(); micVad = null; } mic.classList.remove('listening', 'hearing'); }
+
+// ---------------- hold-to-talk ----------------
+let rec, chunks = [], holdStream, holdT0 = 0;
+async function holdStart(e) {
+  e.preventDefault();
+  bargeIn();
+  try { holdStream = holdStream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true } }); }
+  catch { status.textContent = 'Mic permission denied (needs HTTPS)'; return; }
+  chunks = []; rec = new MediaRecorder(holdStream);
+  rec.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
+  rec.onstop = () => {
+    const ext = rec.mimeType.includes('mp4') ? 'mp4' : rec.mimeType.includes('ogg') ? 'ogg' : 'webm';
+    sendTurn(new Blob(chunks, { type: rec.mimeType }), 'audio.' + ext, (performance.now() - holdT0) / 1000);
+  };
+  rec.start(); holdT0 = performance.now(); mic.classList.add('hearing'); status.textContent = 'सुन रहा हूँ… Listening…';
+}
+function holdStop(e) {
+  e.preventDefault();
+  if (rec && rec.state === 'recording') { rec.stop(); mic.classList.remove('hearing'); }
+}
+
+// ---------------- wiring ----------------
+mic.addEventListener('pointerdown', async e => {
+  if (!started) {                          // first tap = user gesture that unlocks audio playback on phones
+    started = true; e.preventDefault();
+    new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=').play().catch(() => {});
+    if (mode === 'hands') return enableHands();
+    mic.textContent = '🎤'; status.textContent = 'दबाकर रखें और बोलें · Hold and speak'; return;
+  }
+  if (mode === 'hold') return holdStart(e);
+  if (speaking) bargeIn();                 // hands-free: tapping the mic also interrupts
+});
+mic.addEventListener('pointerup', e => { if (started && mode === 'hold') holdStop(e); });
+mic.addEventListener('pointerleave', e => { if (started && mode === 'hold') holdStop(e); });
+
+$('mHands').onclick = async () => {
+  if (mode === 'hands') return; mode = 'hands';
+  $('mHands').classList.add('on'); $('mHold').classList.remove('on');
+  if (started) await enableHands();
+};
+$('mHold').onclick = async () => {
+  if (mode === 'hold') return; mode = 'hold';
+  $('mHold').classList.add('on'); $('mHands').classList.remove('on');
+  await disableHands(); mic.textContent = '🎤';
+  if (started) status.textContent = 'दबाकर रखें और बोलें · Hold and speak';
+};
+
+// ---------------- khata panel (main screen) ----------------
+const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+async function refreshKhata() {
+  try {
+    const k = await (await fetch('/api/khata?shop=' + encodeURIComponent(SHOP_ID))).json();
+    $('kDue').textContent = rs(k.total_due); $('kGiven').textContent = rs(k.today.udhaar_given);
+    $('kPaid').textContent = rs(k.today.payments_received);
+    const pend = $('pend');
+    if (k.pending) {
+      pend.textContent = `⏳ पुष्टि बाकी: ${k.pending.person} ${rs(k.pending.amount)} ${k.pending.kind === 'credit' ? 'उधार' : 'जमा'} · "हाँ" या "ना" बोलिए`;
+      pend.style.display = 'block';
+    } else pend.style.display = 'none';
+    $('ktoggle').textContent = `${$('cust').classList.contains('closed') ? '▸' : '▾'} ग्राहक · Customers (${k.customers.length})`;
+    $('cust').innerHTML = '';
+    for (const c of k.customers) {
+      const row = document.createElement('div'); row.className = 'crow';
+      const bal = Number(c.balance_due);
+      const name = document.createElement('span'); name.textContent = c.name;
+      const amt = document.createElement('span');
+      amt.className = bal > 0 ? 'due' : (bal < 0 ? 'adv' : '');
+      amt.textContent = bal > 0 ? rs(bal) : (bal < 0 ? rs(-bal) + ' एडवांस' : '✓');
+      row.append(name, amt); $('cust').appendChild(row);
+    }
+    if (!k.customers.length) $('cust').innerHTML = '<div class="crow"><span style="color:var(--muted)">अभी कोई ग्राहक नहीं · Say: "रमेश को 500 उधार लिख दो"</span></div>';
+  } catch (e) {}
+}
+window.refreshKhata = refreshKhata;
+$('ktoggle').onclick = () => { $('cust').classList.toggle('closed'); refreshKhata(); };
+refreshKhata();
+
+// ---------------- status banner (offline mode / missing keys) ----------------
+fetch('/api/status').then(r => r.json()).then(st => {
+  const b = $('banner'); const missing = Object.entries(st.keys_set || {}).filter(([, v]) => !v).map(([k]) => k);
+  if (st.mode === 'offline') {
+    b.innerHTML = '🔌 <b>ऑफ़लाइन मोड</b> · Offline mode: no AI key set (' + missing.join(', ') +
+      '). The khata works fully on this device; cloud speech/AI turn on when a key is added.';
+    b.style.display = 'block';
+  } else if (missing.includes('SARVAM_API_KEY')) {
+    b.textContent = 'ℹ️ SARVAM_API_KEY not set: using on-device speech recognition.'; b.style.display = 'block';
+  }
+}).catch(() => {});
+
+// ---------------- camera module hooks ----------------
+// While the camera panel is open it plays its own answers: stop the bot and pause hands-free
+// listening so the mic doesn't pick up that audio; resume when the panel closes.
+window.addEventListener('camera-ocr:open', () => { bargeIn(); if (micVad) micVad.pause(); });
+window.addEventListener('camera-ocr:close', () => { if (micVad && mode === 'hands') micVad.start(); });
+</script>
+<script src="/static/camera.js" defer></script>
+</body>
+</html>

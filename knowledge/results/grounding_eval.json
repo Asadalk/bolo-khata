@@ -1,0 +1,450 @@
+{
+ "summary": {
+  "n_questions": 32,
+  "n_with_expected": 30,
+  "retrieval_hit@3": "30/30",
+  "lookup_ms_mean": 0.953,
+  "lookup_ms_max": 1.08,
+  "facts_block_ms_max": 1.038,
+  "kb_entries": 53,
+  "kb_verified": 42
+ },
+ "rows": [
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Bhaiya, mera bijli ka bill bahut zyada aaya hai, complaint kaise karun?",
+   "expected": [
+    "electricity_1912"
+   ],
+   "top3": [
+    "electricity_1912",
+    "cpgrams"
+   ],
+   "hit": true,
+   "block_chars": 1079
+  },
+  {
+   "kind": "en",
+   "lang": "en-IN",
+   "q": "My mother is 70 and can't read English. How can she check her pension status?",
+   "expected": [
+    "nsap_old_age_pension",
+    "elderline_14567",
+    "pension_central_doppw"
+   ],
+   "top3": [
+    "nsap_old_age_pension",
+    "pension_central_doppw"
+   ],
+   "hit": true,
+   "block_chars": 1246
+  },
+  {
+   "kind": "mr",
+   "lang": "mr-IN",
+   "q": "माझ्या आईला पेन्शन मिळाली नाही, तक्रार कुठे करायची?",
+   "expected": [
+    "pension_central_doppw",
+    "nsap_old_age_pension",
+    "cpgrams"
+   ],
+   "top3": [
+    "cpgrams",
+    "pension_central_doppw"
+   ],
+   "hit": true,
+   "block_chars": 1179
+  },
+  {
+   "kind": "hi-deva",
+   "lang": "hi-IN",
+   "q": "मेरे खाते से ऑनलाइन फ्रॉड में दस हज़ार रुपये कट गए, क्या करूँ?",
+   "expected": [
+    "cyber_fraud_1930"
+   ],
+   "top3": [
+    "cyber_fraud_1930"
+   ],
+   "hit": true,
+   "block_chars": 776
+  },
+  {
+   "kind": "en",
+   "lang": "en-IN",
+   "q": "What is the national pension helpline number?",
+   "expected": [
+    "pension_central_doppw"
+   ],
+   "top3": [
+    "pension_central_doppw"
+   ],
+   "hit": true,
+   "block_chars": 887
+  },
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Pension helpline ka number batao",
+   "expected": [
+    "pension_central_doppw"
+   ],
+   "top3": [
+    "pension_central_doppw"
+   ],
+   "hit": true,
+   "block_chars": 887
+  },
+  {
+   "kind": "ta",
+   "lang": "ta-IN",
+   "q": "என் ரேஷன் கார்டு தொலைந்துவிட்டது, புதிய கார்டு எப்படி பெறுவது?",
+   "expected": [
+    "docs_ration_card",
+    "ration_onorc_14445"
+   ],
+   "top3": [
+    "docs_ration_card",
+    "ration_onorc_14445"
+   ],
+   "hit": true,
+   "block_chars": 1250
+  },
+  {
+   "kind": "bn",
+   "lang": "bn-IN",
+   "q": "আমার দোকানের জন্য জিএসটি রেজিস্ট্রেশন কীভাবে করব?",
+   "expected": [
+    "gst_portal",
+    "docs_gst_registration"
+   ],
+   "top3": [
+    "docs_gst_registration",
+    "gst_portal"
+   ],
+   "hit": true,
+   "block_chars": 1114
+  },
+  {
+   "kind": "te",
+   "lang": "te-IN",
+   "q": "నా ఆధార్ కార్డులో చిరునామా ఎలా మార్చుకోవాలి?",
+   "expected": [
+    "uidai_aadhaar",
+    "docs_aadhaar_update"
+   ],
+   "top3": [
+    "uidai_aadhaar"
+   ],
+   "hit": true,
+   "block_chars": 871
+  },
+  {
+   "kind": "pa",
+   "lang": "pa-IN",
+   "q": "ਮੇਰੀ ਫ਼ਸਲ ਦਾ ਬੀਮਾ ਕਲੇਮ ਕਿਵੇਂ ਕਰਨਾ ਹੈ?",
+   "expected": [
+    "pmfby_14447"
+   ],
+   "top3": [
+    "pmfby_14447",
+    "kisan_call_centre"
+   ],
+   "hit": true,
+   "block_chars": 1084
+  },
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Ayushman card kaise banwaye aur helpline number kya hai?",
+   "expected": [
+    "pmjay_14555",
+    "docs_ayushman_card"
+   ],
+   "top3": [
+    "pmjay_14555"
+   ],
+   "hit": true,
+   "block_chars": 955
+  },
+  {
+   "kind": "hi-deva",
+   "lang": "hi-IN",
+   "q": "मुझे बहुत तनाव रहता है, नींद नहीं आती, किसी से बात करनी है",
+   "expected": [
+    "telemanas_14416"
+   ],
+   "top3": [
+    "telemanas_14416"
+   ],
+   "hit": true,
+   "block_chars": 825
+  },
+  {
+   "kind": "en",
+   "lang": "en-IN",
+   "q": "I want to register my small tailoring shop as MSME, what documents do I need?",
+   "expected": [
+    "udyam",
+    "docs_udyam"
+   ],
+   "top3": [
+    "docs_udyam",
+    "udyam"
+   ],
+   "hit": true,
+   "block_chars": 1107
+  },
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Mere gaon me ek chhota bachcha bheekh maang raha hai aur log use maarte hain, kisko call karun?",
+   "expected": [
+    "child_1098"
+   ],
+   "top3": [
+    "child_1098"
+   ],
+   "hit": true,
+   "block_chars": 753
+  },
+  {
+   "kind": "hi-deva",
+   "lang": "hi-IN",
+   "q": "पड़ोस में एक महिला को उसका पति रोज़ मारता है, कहाँ शिकायत करें?",
+   "expected": [
+    "women_181"
+   ],
+   "top3": [
+    "cpgrams",
+    "women_181"
+   ],
+   "hit": true,
+   "block_chars": 1044
+  },
+  {
+   "kind": "kn",
+   "lang": "kn-IN",
+   "q": "ನನ್ನ ಮಗನಿಗೆ ಎರಡು ದಿನದಿಂದ ಜ್ವರ ಇದೆ, ಏನು ಮಾಡಬೇಕು?",
+   "expected": [
+    "esanjeevani"
+   ],
+   "top3": [
+    "esanjeevani"
+   ],
+   "hit": true,
+   "block_chars": 831
+  },
+  {
+   "kind": "gu",
+   "lang": "gu-IN",
+   "q": "મારે મારા દીકરા માટે શિષ્યવૃત્તિ માટે અરજી કરવી છે, ક્યાં કરવી?",
+   "expected": [
+    "nsp_scholarship"
+   ],
+   "top3": [
+    "nsp_scholarship"
+   ],
+   "hit": true,
+   "block_chars": 789
+  },
+  {
+   "kind": "ml",
+   "lang": "ml-IN",
+   "q": "എന്റെ പിഎഫ് പണം എങ്ങനെ പിൻവലിക്കാം?",
+   "expected": [
+    "epfo_14470"
+   ],
+   "top3": [
+    "epfo_14470"
+   ],
+   "hit": true,
+   "block_chars": 688
+  },
+  {
+   "kind": "od",
+   "lang": "od-IN",
+   "q": "ମୋ ରାସନ କାର୍ଡ ହଜିଗଲା, ନୂଆ କାର୍ଡ କେମିତି ପାଇବି?",
+   "expected": [
+    "docs_ration_card",
+    "ration_onorc_14445"
+   ],
+   "top3": [
+    "ration_onorc_14445",
+    "docs_ration_card"
+   ],
+   "hit": true,
+   "block_chars": 1250
+  },
+  {
+   "kind": "en",
+   "lang": "en-IN",
+   "q": "Gas cylinder is leaking in my kitchen, what should I do?",
+   "expected": [
+    "lpg_1906"
+   ],
+   "top3": [
+    "lpg_1906"
+   ],
+   "hit": true,
+   "block_chars": 723
+  },
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Train me mera bag chori ho gaya, kahan complaint karun?",
+   "expected": [
+    "rail_madad_139"
+   ],
+   "top3": [
+    "rail_madad_139",
+    "cpgrams"
+   ],
+   "hit": true,
+   "block_chars": 1009
+  },
+  {
+   "kind": "hi-deva",
+   "lang": "hi-IN",
+   "q": "किसान कॉल सेंटर का नंबर क्या है? मेरी फसल में कीड़े लग गए हैं",
+   "expected": [
+    "kisan_call_centre"
+   ],
+   "top3": [
+    "kisan_call_centre"
+   ],
+   "hit": true,
+   "block_chars": 797
+  },
+  {
+   "kind": "en",
+   "lang": "en-IN",
+   "q": "How do I get my class 10 marksheet copy online? I lost the original.",
+   "expected": [
+    "digilocker"
+   ],
+   "top3": [
+    "diksha",
+    "digilocker"
+   ],
+   "hit": true,
+   "block_chars": 1033
+  },
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Dukandar ne MRP se zyada paise liye, shikayat kahan karun?",
+   "expected": [
+    "consumer_1915"
+   ],
+   "top3": [
+    "consumer_1915",
+    "cpgrams"
+   ],
+   "hit": true,
+   "block_chars": 1110
+  },
+  {
+   "kind": "te",
+   "lang": "te-IN",
+   "q": "నా వీధి వ్యాపారం కోసం చిన్న లోన్ ఎలా పొందాలి?",
+   "expected": [
+    "pm_svanidhi",
+    "mudra"
+   ],
+   "top3": [
+    "pm_svanidhi"
+   ],
+   "hit": true,
+   "block_chars": 779
+  },
+  {
+   "kind": "hi-deva",
+   "lang": "hi-IN",
+   "q": "पीएम किसान की किस्त नहीं आई, कहाँ फोन करें?",
+   "expected": [
+    "pm_kisan"
+   ],
+   "top3": [
+    "pm_kisan",
+    "kisan_call_centre"
+   ],
+   "hit": true,
+   "block_chars": 1070
+  },
+  {
+   "kind": "en",
+   "lang": "en-IN",
+   "q": "My bank has not refunded a failed UPI transaction for 2 weeks, where can I complain?",
+   "expected": [
+    "rbi_14448"
+   ],
+   "top3": [
+    "rbi_14448",
+    "consumer_1915"
+   ],
+   "hit": true,
+   "block_chars": 1098
+  },
+  {
+   "kind": "bn",
+   "lang": "bn-IN",
+   "q": "বয়স্ক বাবা-মায়ের জন্য কোনো হেল্পলাইন আছে?",
+   "expected": [
+    "elderline_14567"
+   ],
+   "top3": [
+    "elderline_14567"
+   ],
+   "hit": true,
+   "block_chars": 786
+  },
+  {
+   "kind": "ta",
+   "lang": "ta-IN",
+   "q": "சைபர் மோசடி நடந்தால் யாரை அழைக்க வேண்டும்?",
+   "expected": [
+    "cyber_fraud_1930"
+   ],
+   "top3": [
+    "cyber_fraud_1930"
+   ],
+   "hit": true,
+   "block_chars": 776
+  },
+  {
+   "kind": "mr",
+   "lang": "mr-IN",
+   "q": "रेशन दुकानदार धान्य देत नाही, कुठे फोन करू?",
+   "expected": [
+    "ration_onorc_14445"
+   ],
+   "top3": [
+    "ration_onorc_14445",
+    "consumer_1915"
+   ],
+   "hit": true,
+   "block_chars": 1155
+  },
+  {
+   "kind": "hi-deva",
+   "lang": "hi-IN",
+   "q": "आज दुकान पर रमेश ने पाँच सौ रुपये का उधार लिया, याद रखना",
+   "expected": [],
+   "top3": [],
+   "hit": null,
+   "block_chars": 285
+  },
+  {
+   "kind": "hinglish",
+   "lang": "hi-IN",
+   "q": "Mujhe class 8 ka photosynthesis ek simple example ke saath samjhao.",
+   "expected": [],
+   "top3": [
+    "diksha"
+   ],
+   "hit": null,
+   "block_chars": 807
+  }
+ ]
+}

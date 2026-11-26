@@ -1,0 +1,17 @@
+# secrets
+.env
+# environments and big downloads (rebuilt by Docker / scripts)
+env/
+env-ocr/
+models/
+tools/
+# runtime data, logs, test output
+data/
+samples/
+*.log
+*.pid
+*.wav
+*.webm
+*.bak*
+__pycache__/
+*.pyc
