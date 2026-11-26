@@ -8,7 +8,10 @@ ENV PYTHONUNBUFFERED=1 \
     HF_HOME=/app/models/hf \
     WHISPER_DIR=/app/models/whisper \
     LOCAL_WHISPER_MODEL=small \
-    TOOLS_DATA_DIR=/app/data
+    TOOLS_DATA_DIR=/app/data \
+    STT_ORDER=sarvam,local \
+    LLM_ORDER=sarvam,groq,gemini \
+    TTS_ORDER=kokoro,sarvam
 
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libsndfile1 \
     && rm -rf /var/lib/apt/lists/*

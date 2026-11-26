@@ -13,6 +13,12 @@ def env(name: str, default: str = "") -> str:
     return os.getenv(name, default).strip()
 
 
+# Defaults that work with NO keys (on-device first where it matters). Overridable via env / .env.
+DEFAULT_STT_ORDER = "sarvam,groq,local"
+DEFAULT_LLM_ORDER = "sarvam,groq,gemini"
+DEFAULT_TTS_ORDER = "kokoro,sarvam"
+
+
 def order(name: str, default: str) -> list[str]:
     return [p.strip() for p in env(name, default).split(",") if p.strip()]
 

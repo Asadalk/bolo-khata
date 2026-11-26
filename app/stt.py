@@ -10,7 +10,7 @@ import logging
 import httpx
 from pathlib import Path
 
-from .config import ROOT, env, order
+from .config import ROOT, env, order, DEFAULT_STT_ORDER
 
 log = logging.getLogger("stt")
 _local_model = None
@@ -143,7 +143,7 @@ def transcribe(audio: bytes, filename: str = "audio.webm", lang_hint: str = "") 
     answered within STT_HEDGE_SEC, local Whisper (warm on the GPU, ~0.5 s) starts too and the first
     good result wins (cloud still preferred when it is quick)."""
     global _pool
-    names = order("STT_ORDER", "sarvam,groq,local")
+    names = order("STT_ORDER", DEFAULT_STT_ORDER)
     hedge = float(env("STT_HEDGE_SEC", "1.5"))
     if not names or names[0] == "local" or "local" not in names or hedge <= 0:
         return _chain(audio, filename, lang_hint, names)

@@ -7,7 +7,7 @@ import logging
 
 import httpx
 
-from .config import env, order
+from .config import env, order, DEFAULT_TTS_ORDER
 
 log = logging.getLogger("tts")
 
@@ -119,7 +119,7 @@ PROVIDERS = {"sarvam": _sarvam, "kokoro": _kokoro_tts, "parler": _parler_tts}
 
 
 def speak(text: str, lang: str) -> dict:
-    for name in order("TTS_ORDER", "sarvam"):
+    for name in order("TTS_ORDER", DEFAULT_TTS_ORDER):
         try:
             out = PROVIDERS[name](text, lang)
             out["provider"] = name

@@ -26,7 +26,7 @@ from pydantic import BaseModel
 
 from . import llm, rules, stt, tts
 from .knowledge import facts_block, unlisted_numbers
-from .config import ROOT, TOOLS_ENABLED, env, system_for
+from .config import ROOT, TOOLS_ENABLED, env, system_for, DEFAULT_STT_ORDER, DEFAULT_TTS_ORDER
 
 logging.basicConfig(level=logging.INFO)
 app = FastAPI(title="voice-hackathon")
@@ -49,9 +49,9 @@ def _warm_local_models():
                 logging.warning("warmup kokoro %s failed: %s", lang, e)
         logging.info("local TTS warm")
 
-    if "kokoro" in env("TTS_ORDER", ""):
+    if "kokoro" in env("TTS_ORDER", DEFAULT_TTS_ORDER):
         threading.Thread(target=warm, daemon=True).start()
-    if "local" in env("STT_ORDER", "sarvam,groq,local"):  # hedge partner for slow cloud STT
+    if "local" in env("STT_ORDER", DEFAULT_STT_ORDER):  # hedge partner for slow cloud STT
         threading.Thread(target=stt.warm_local, daemon=True).start()
 
 # Access key for public tunnels: open https://<tunnel>/?key=<DEMO_KEY> once; a cookie remembers it.
@@ -175,9 +175,9 @@ def status():
     except Exception:
         ocr = False
     return {"mode": "full" if llms else "offline", "llm": llms or ["offline-rules"],
-            "stt": [n for n in env("STT_ORDER", "sarvam,groq,local").split(",")
+            "stt": [n for n in env("STT_ORDER", DEFAULT_STT_ORDER).split(",")
                     if n == "local" or env(f"{n.strip().upper()}_API_KEY")],
-            "tts": [n for n in env("TTS_ORDER", "kokoro").split(",") if n != "sarvam" or keys["SARVAM_API_KEY"]]
+            "tts": [n for n in env("TTS_ORDER", DEFAULT_TTS_ORDER).split(",") if n != "sarvam" or keys["SARVAM_API_KEY"]]
                    + ["browser"],
             "keys_set": keys, "ocr": ocr, "ffmpeg": bool(shutil.which("ffmpeg"))}
 

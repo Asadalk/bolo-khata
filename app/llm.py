@@ -6,7 +6,7 @@ history: [{"role": "user"|"assistant", "content": str}, ...]
 import logging
 import re
 
-from .config import SYSTEM_PROMPT, env, order
+from .config import SYSTEM_PROMPT, env, order, DEFAULT_LLM_ORDER
 
 log = logging.getLogger("llm")
 
@@ -86,7 +86,7 @@ PROVIDERS = {"groq": _groq, "gemini": _gemini, "sarvam": _sarvam, "local": _loca
 
 def chat(history: list[dict], system: str = SYSTEM_PROMPT) -> dict:
     errors = []
-    for name in order("LLM_ORDER", "groq,gemini"):
+    for name in order("LLM_ORDER", DEFAULT_LLM_ORDER):
         try:
             return {"text": PROVIDERS[name](history, system).strip(), "provider": name}
         except Exception as e:
@@ -155,7 +155,7 @@ def _stream_openai(url, headers, model, timeout, history, system, tools=None, ca
 def stream_chat(history: list[dict], system: str = SYSTEM_PROMPT):
     """Yield (provider, text_piece). Falls through providers only if one fails BEFORE its first token."""
     errors = []
-    for name in order("LLM_ORDER", "groq,gemini"):
+    for name in order("LLM_ORDER", DEFAULT_LLM_ORDER):
         started = False
         try:
             if name in STREAMABLE:
@@ -226,7 +226,7 @@ def stream_turn(history: list[dict], system: str, use_tools: bool = True, shop: 
         # just *says* "saved" by imitating earlier replies in the history).
         choice = "required" if (force_tool and rnd == 0 and offer and not pre_tools) else None
         calls, text, errors, provider = [], "", [], None
-        for name in order("LLM_ORDER", "groq,gemini"):
+        for name in order("LLM_ORDER", DEFAULT_LLM_ORDER):
             started = False
             calls.clear()
             try:
@@ -313,7 +313,7 @@ def available() -> list[str]:
     if time.time() - _avail_cache["t"] < 20:
         return _avail_cache["v"]
     out = []
-    for name in order("LLM_ORDER", "groq,gemini"):
+    for name in order("LLM_ORDER", DEFAULT_LLM_ORDER):
         if name == "local":
             base = env("LOCAL_LLM_URL", "http://127.0.0.1:8792/v1/chat/completions").split("/v1/")[0]
             try:
