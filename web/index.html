@@ -231,7 +231,8 @@ async function sendTurn(blob, filename, dur = 0) {
             status.textContent = 'कुछ सुनाई नहीं दिया · Didn\'t catch that';
             lang = ev.lang || lang; bot = lastBotBubble = add('…', false); meta = 'no speech'; continue;
           }
-          lang = ev.lang; lastLang = ev.lang; me = add(ev.transcript, true);
+          lang = ev.lang; if (ev.transcript.trim().split(/\s+/).length >= 4) lastLang = ev.lang;  // learn language only from real sentences
+          me = add(ev.transcript, true);
           bot = lastBotBubble = add('…', false); meta = `${lang} · stt ${ev.stt} ${ev.stt_sec}s`;
         } else if (ev.type === 'chunk') {
           text += (text ? ' ' : '') + ev.text; setText(bot, text);
@@ -242,7 +243,7 @@ async function sendTurn(blob, filename, dur = 0) {
             meta += ` · llm ${ev.llm} first ${ev.llm_first_chunk_sec}s`;
           }
         } else if (ev.type === 'tool') {  // a real tool ran on the server (ledger / reminder / calc)
-          meta += ` · tool ${ev.name} ${ev.result && ev.result.ok ? 'ok' : 'failed'}`;
+          meta += ` · tool ${ev.name} ${ev.result && ev.result.ok ? 'ok' : (ev.result && ev.result.needs_confirmation ? '⏳ confirm' : 'failed')}`;
           if (ev.result && ev.result.whatsapp_url && bot) {   // payment reminder: one tap to send on WhatsApp
             const a = document.createElement('a'); a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener';
             a.href = ev.result.whatsapp_url; a.textContent = '📲 WhatsApp पर भेजें · Send';

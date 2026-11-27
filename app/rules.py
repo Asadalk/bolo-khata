@@ -13,7 +13,7 @@ from decimal import Decimal
 from . import tools as T
 
 # ------------------------------------------------------------------ vocabulary
-POSTPOS = {"को", "ने", "का", "की", "के", "से", "ko", "ne", "ka", "ki", "ke", "se"}
+POSTPOS = {"को", "ने", "का", "की", "के", "से", "में", "ko", "ne", "ka", "ki", "ke", "se", "mein", "me"}
 HONORIFIC = {"जी", "भाई", "भैया", "दीदी", "बहन", "साहब", "ji", "bhai", "bhaiya", "didi", "behen", "sahab", "sir"}
 NOT_NAMES = {
     "आज", "कल", "सब", "कुल", "मुझे", "मेरा", "मेरे", "उस", "इस", "उन", "किस", "किसी", "दुकान", "खाते", "खाता", "पैसे",
@@ -21,7 +21,8 @@ NOT_NAMES = {
     "dukaan", "dukan", "khate", "khata", "paise", "rupaye", "rupees", "udhaar", "udhar", "hisaab", "total",
     "the", "a", "an", "my", "me", "today", "yesterday", "it", "how", "much", "what", "rs", "inr",
 }
-PAY = re.compile(r"(लौटा|लोटा|लौटाए|लौटाये|लौटाया|जमा|वापस|वापिस|चुका|चुकाए|मिले|मिल गए|भर दिए|lauta|lota|lautaye|"
+PAY = re.compile(r"(हटा|घटा|कम कर|काट|ghata|hata|kam kar|kaat|minus|deduct|subtract|remove|"
+                 r"लौटा|लोटा|लौटाए|लौटाये|लौटाया|जमा|वापस|वापिस|चुका|चुकाए|मिले|मिल गए|भर दिए|lauta|lota|lautaye|"
                  r"lautaya|jama|wapas|wapis|chuka|chukaye|mile|bhar diye|"
                  r"paid|returned|gave back|received|repaid|deposit)", re.I)
 CREDIT = re.compile(r"(उधार|उधारी|लिख|लिया|ले गया|ले गए|ले गई|डाल|जोड़|जोड|सामान|udhaar|udhar|likh|liya|"
@@ -40,7 +41,7 @@ HELP = re.compile(r"(क्या कर सकते|मदद|कैसे|hel
 # Common speech-to-text slips on shop vocabulary (small Whisper on CPU, noisy shops). Word-level only.
 ASR_FIX = {"उदार": "उधार", "उद्धार": "उधार", "उधर": "उधार", "बागी": "बाकी", "बाक़ी": "बाकी", "बाकि": "बाकी",
            "कलत": "गलत", "गल्त": "गलत", "सो": "सौ", "सोका": "सौ का", "सौका": "सौ का", "सालिख": "सौ लिख",
-           "लोटा": "लौटा", "लौटादिए": "लौटा दिए", "दीदो": "दे दो", "देदो": "दे दो", "न्या": "नया", "नय": "नया", "नेया": "नया", "नयाँ": "नया", "आदा": "आधा", "आद्धा": "आधा", "गी": "घी", "चहे": "छह", "छे": "छह",
+           "लोटा": "लौटा", "लौटादिए": "लौटा दिए", "दीदो": "दे दो", "देदो": "दे दो", "न्या": "नया", "नय": "नया", "नेया": "नया", "नयाँ": "नया", "आदा": "आधा", "बिकाया": "बकाया", "हता": "हटा", "हटाव": "हटाओ", "गटाव": "घटाओ", "गटाओ": "घटाओ", "घटाव": "घटाओ", "खाती": "खाते", "खातिमे": "खाते में", "खातेमे": "खाते में", "मी": "में", "पुरा": "पूरा", "तेरहा": "तेरह", "जोडो": "जोड़ो", "जोड़ओ": "जोड़ो", "बकाय": "बकाया", "बकाया।": "बकाया", "आद्धा": "आधा", "गी": "घी", "चहे": "छह", "छे": "छह",
            "छः": "छह", "चह": "छह",
            "लिख हो": "लिख दो", "डो": "दो",
            "हजार": "हज़ार", "हैजार": "हज़ार", "हैज़ार": "हज़ार", "हज्जार": "हज़ार", "आथ": "आठ", "साथ सौ": "सात सौ",
@@ -59,7 +60,7 @@ def _fix_word(w: str) -> str:
 
 def fix_asr(text: str) -> str:
     t = " ".join(_fix_word(w) for w in text.split())
-    for a, b in (("लिख हो", "लिख दो"),):  # multi-word slips
+    for a, b in (("लिख हो", "लिख दो"), ("तो सौ", "दो सौ"), ("तो सो", "दो सौ"), ("जोड़ ओ", "जोड़ो")):  # multi-word slips
         t = t.replace(a, b)
     return t
 
@@ -188,6 +189,12 @@ def reply(tool: str, args: dict, res: dict, lang: str) -> str:
         if cands:
             return (f"Is this {' or '.join(cands)}, or a new customer {p}? {amt} rupees." if en else
                     f"{' या '.join(cands)}, या नए ग्राहक {pend.get('person', p)}? {amt} रुपये।")
+        if "no_account_payment" in (res.get("reasons") or []):
+            who = pend.get("person", p)
+            return (f"There is no account for {who}; nothing was deducted. Open a new account with an advance of "
+                    f"{amt} rupees? Say yes or no." if en else
+                    f"{who} नाम का कोई खाता नहीं है, कुछ नहीं घटाया। क्या नया खाता खोलकर {amt} रुपये एडवांस जमा करूँ? "
+                    f"हाँ या ना बोलिए।")
         new = "new_customer" in (res.get("reasons") or [])
         if en:
             return (f"{'New customer ' if new else ''}{pend.get('person', p)}, {amt} rupees "

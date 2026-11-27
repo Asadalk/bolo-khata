@@ -394,7 +394,8 @@ def ledger_add(person, kind, amount=None, items=None, note=""):
     reasons, similar = [], []
     if not existing:
         similar = _similar_people(book, person)
-        reasons.append("similar_name" if similar else "new_customer")
+        reasons.append("similar_name" if similar else
+                       ("no_account_payment" if kind == "payment" else "new_customer"))
     if total > CONFIRM_ABOVE:
         reasons.append("large_amount")
     if reasons and env("LEDGER_CONFIRM", "1") not in ("0", "false", "no"):
@@ -402,6 +403,9 @@ def ledger_add(person, kind, amount=None, items=None, note=""):
         if similar:
             ask = (f"Ask: is it {' or '.join(similar)}, or a new customer {entry['person']}? "
                    f"(amount {entry['amount']} rupees, {kind})")
+        elif "no_account_payment" in reasons:
+            ask = (f"There is NO account for {entry['person']}. Ask if they want to open a new account with an "
+                   f"ADVANCE of {entry['amount']} rupees - say clearly nothing was deducted.")
         else:
             ask = (f"Ask the user to confirm: {kind} of {entry['amount']} rupees for "
                    f"{'NEW customer ' if 'new_customer' in reasons else ''}{entry['person']} - correct?")
@@ -473,8 +477,16 @@ def ledger_balance(person=None):
     if person:
         key = _find_person(book, person, create=False)
         e = book[key]
-        return {"person": e["name"], "balance_due": money(_balance(e)),
-                "last_entries": e["entries"][-3:]}
+        running, hist = Decimal(0), []
+        for x in e["entries"]:
+            before = running
+            running += Decimal(str(x["amount"])) * (1 if x["kind"] == "credit" else -1)
+            hist.append({"ts": x["ts"], "kind": x["kind"], "amount": x["amount"],
+                         "balance_before": money(before), "balance_after": money(running)})
+        return {"person": e["name"], "balance_due": money(running),
+                "balance_before_last_entry": hist[-1]["balance_before"] if hist else 0,
+                "history": hist[-5:],
+                "meaning": "use ONLY these numbers; balance_before/after are already computed"}
     bals = sorted(((v["name"], _balance(v)) for v in book.values()), key=lambda x: -x[1])
     owing = [(n, b) for n, b in bals if b > 0]
     return {"total_outstanding": money(sum((b for _, b in owing), Decimal(0))),
@@ -632,9 +644,11 @@ _YES = re.compile(r"(^|\s)(हाँ|हां|हा|जी|हाँजी|स
 _NO = re.compile(r"(^|\s)(नहीं|नही|ना|मत|गलत|रहने दो|कैंसल|nahi|nahin|na|mat|galat|rehne do|cancel|no|nope|wrong|"
                  r"இல்லை|না|కాదు|ಇಲ್ಲ|ഇല്ല|नाही|ના|ਨਹੀਂ|ନା)(?=\s|$|[,.!?।])", re.I)
 _NEW = re.compile(r"(नया|नई|नए|naya|nayi|new)", re.I)
-_LEDGER_STRONG = re.compile(r"(उधार|उधारी|बाकी|बाक़ी|हिसाब|लौटा|जमा|वापस|खाता|udhaar|udhar|baaki|baki|hisaab|hisab|"
-                            r"lauta|jama|wapas|khata|balance|owe|credit|payment|paid back)", re.I)
-_LEDGER_WEAK = re.compile(r"(लिख|likh|दिए|diye|दे दो|de do|ले गया|le gaya|write|paid)", re.I)
+_LEDGER_STRONG = re.compile(r"(उधार|उधारी|बाकी|बाक़ी|बकाया|हिसाब|लौटा|जमा|वापस|खाता|खाते|खाते में|udhaar|udhar|baaki|baki|"
+                            r"bakaya|hisaab|hisab|lauta|jama|wapas|khata|khate|balance|owe|credit|payment|paid back|"
+                            r"account|ledger|deduct|subtract|कितना था|कितने थे|kitna tha|how much was)", re.I)
+_LEDGER_WEAK = re.compile(r"(लिख|likh|दिए|diye|दे दो|de do|ले गया|le gaya|write|paid|जोड़|जोड|jod|घटा|ghata|हटा|hata|"
+                          r"कम कर|kam kar|डाल|daal|dal|add|minus|remove|plus)", re.I)
 
 
 def pending(shop: str = "demo"):

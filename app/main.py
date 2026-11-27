@@ -145,13 +145,16 @@ def _route(shop: str, transcript: str):
         args = T.confirm_reply(rules.fix_asr(transcript), pend)
         if args:
             return [("ledger_confirm", args, T.run("ledger_confirm", args, shop=shop))], False
-    return None, T.ledger_intent(transcript)
+    return None, T.ledger_intent(rules.fix_asr(transcript))
 
 
 
 def _offline_turn(shop: str, transcript: str, lang: str):
     """No LLM reachable: rule-based khata brain. Returns (tool_events, reply_text)."""
     from . import tools as T
+    again = _reask(shop, transcript, lang)
+    if again:
+        return [], again
     pre, _ = _route(shop, transcript)
     if pre:
         tool, args, res = pre[0]
@@ -180,6 +183,53 @@ def status():
             "tts": [n for n in env("TTS_ORDER", DEFAULT_TTS_ORDER).split(",") if n != "sarvam" or keys["SARVAM_API_KEY"]]
                    + ["browser"],
             "keys_set": keys, "ocr": ocr, "ffmpeg": bool(shutil.which("ffmpeg"))}
+
+
+# ---------- honesty guards (code, not prompts) ----------
+_CLAIM = re.compile(r"(जोड़े गए|जोड़ दिए|जोड़ दिया|जोड़ दी|लिख दिए|लिख दिया|लिख दी|लिख लिया|दर्ज कर|दर्ज हो|दर्ज किया|हटा दिए|"
+                    r"हटा दिया|हटा दी|घटा दिए|घटा दिया|घटा दी|कम कर दिए|कम कर दिया|जमा कर दिए|जमा कर लिए|शून्य हो गया|"
+                    r"चुक्ता|रिमाइंडर सेट|याद दिला दूँगा|\badded\b|\brecorded\b|\bsaved\b|\bremoved\b|\bdeducted\b|"
+                    r"reminder (is )?set)", re.I)
+_MONEY = re.compile(r"(रुपये|रुपए|रुपया|₹|rupees?|rs\.?\b|बकाया|बाकी|उधार)", re.I)
+_SAVING_TOOLS = {"ledger_add", "ledger_confirm", "ledger_undo", "reminder_add"}
+_DONE_LINE = {"hi-IN": "माफ़ कीजिए, अभी कुछ भी लिखा नहीं गया। नाम और रकम के साथ फिर से बोलिए।",
+              "en-IN": "Sorry, nothing has been recorded yet. Please say the name and the amount again."}
+_ASK_LINE = {"hi-IN": "हिसाब के लिए पूछिए, जैसे: रोहन का कितना बाकी है?",
+             "en-IN": "To check the book, ask for example: how much does Rohan owe?"}
+
+
+def _numbers(text: str) -> set[str]:
+    from . import tools as T
+    return set(re.findall(r"\d+(?:\.\d+)?", T.normalize_numbers(text).replace(",", "")))
+
+
+def _guard(chunk: str, user_text: str, tool_events: list[dict], lang: str):
+    """-> (chunk_or_replacement, stop). Blocks (1) action claims with no successful saving tool this turn,
+    (2) money amounts on turns where no tool ran that the user did not say (model arithmetic)."""
+    saved = any(t["name"] in _SAVING_TOOLS and t["result"].get("ok") for t in tool_events)
+    is_question = "?" in chunk or chunk.strip().startswith(("क्या", "Should", "Shall", "Is ", "Do you"))
+    if _CLAIM.search(chunk) and not saved and not is_question:
+        logging.warning("blocked unbacked claim: %r", chunk[:120])
+        return _DONE_LINE.get(lang, _DONE_LINE["hi-IN"]), True
+    if not tool_events and _MONEY.search(chunk):
+        made_up = _numbers(chunk) - _numbers(user_text)
+        if made_up:
+            logging.warning("blocked unbacked amounts %s: %r", made_up, chunk[:120])
+            return _ASK_LINE.get(lang, _ASK_LINE["hi-IN"]), True
+    return chunk, False
+
+
+def _reask(shop: str, transcript: str, lang: str):
+    """An entry is waiting for yes/no and the user said something unclear (e.g. "हो हो हो"): ask the SAME
+    question again instead of letting the model guess."""
+    from . import tools as T
+    pend = T.pending(shop)
+    if not pend or T.confirm_reply(rules.fix_asr(transcript), pend) or T.ledger_intent(rules.fix_asr(transcript)):
+        return None
+    res = {"ok": False, "needs_confirmation": True, "pending": pend, "reasons": pend.get("reasons", []),
+           "candidates": pend.get("candidates", [])}
+    q = rules.reply("ledger_add", {"person": pend["person"]}, res, lang)
+    return ("Sorry, I didn't get that. " if lang == "en-IN" else "माफ़ कीजिए, समझ नहीं आया। ") + q
 
 
 @app.post("/api/turn")
@@ -259,6 +309,9 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
         raise HTTPException(502, str(e))
     t_stt = round(time.perf_counter() - t0, 2)
     lang = heard["lang"] or "hi-IN"
+    # one or two words ("haan", "ho ho") say little about the language: keep the conversation's language
+    if len(heard["text"].split()) < 4 and re.fullmatch(r"[a-z]{2,3}-IN", lang_hint or ""):
+        lang = lang_hint
     hist = json.loads(history)[-10:] + [{"role": "user", "content": heard["text"]}]
 
     def events():
@@ -278,6 +331,7 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
         tool_used = False
         spoken = []  # what was actually sent to TTS (goes back as history)
         tool_events = []
+        blocked = False  # once a reply is caught claiming/inventing something, the rest of it is dropped
         if not llm.available():  # offline mode: rule-based brain, same tools, template replies
             evs, reply_text = _offline_turn(shop, heard["text"], lang)
             for e in evs:
@@ -288,6 +342,11 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
             yield json.dumps({"type": "done", "reply": reply_text, "llm": "offline-rules",
                               "llm_first_chunk_sec": round(time.perf_counter() - t1, 2),
                               "llm_total_sec": round(time.perf_counter() - t1, 2)}, ensure_ascii=False) + "\n"
+            return
+        again = _reask(shop, heard["text"], lang)
+        if again:
+            yield json.dumps({"type": "chunk", "text": again}, ensure_ascii=False) + "\n"
+            yield json.dumps({"type": "done", "reply": again, "llm": "reask"}, ensure_ascii=False) + "\n"
             return
         pre_tools, force = _route(shop, heard["text"])
         for name, targs, tres in pre_tools or []:
@@ -313,8 +372,9 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
                     if not chunk:
                         break
                     chunk = _safe_chunk(chunk, facts, lang, tool_used)
-                    if not chunk:
+                    if not chunk or blocked:
                         continue
+                    chunk, blocked = _guard(chunk, heard["text"], tool_events, lang)
                     first_at = first_at or round(time.perf_counter() - t1, 2)
                     n += 1
                     spoken.append(chunk)
@@ -331,7 +391,11 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
                 yield json.dumps({"type": "chunk", "text": c}, ensure_ascii=False) + "\n"
             yield json.dumps({"type": "done", "reply": reply_text, "llm": "offline-rules"}, ensure_ascii=False) + "\n"
             return
-        last = _safe_chunk(buf.strip(), facts, lang, tool_used) if buf.strip() else None
+        last = _safe_chunk(buf.strip(), facts, lang, tool_used) if (buf.strip() and not blocked) else None
+        if last:
+            last, blocked = _guard(last, heard["text"], tool_events, lang)
+        if not last and not spoken:  # the model said nothing: never leave the user in silence
+            last = "Yes, go ahead." if lang == "en-IN" else "जी, बताइए।"
         if last:
             first_at = first_at or round(time.perf_counter() - t1, 2)
             spoken.append(last)

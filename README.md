@@ -59,6 +59,9 @@ moment you interrupt it**.
 | **Misheard name or amount** | A new customer, or any amount above ₹2000, is **read back and confirmed** ("…सही है? हाँ या ना") before anything is saved. "नहीं" cancels. |
 | **Similar names** (Ramesh / Rakesh) | Asks "रमेश, या नए ग्राहक राकेश?" instead of silently creating a duplicate account. |
 | **Missing information** | "पाँच सौ लिख दो" → "किसके नाम?" (whose name?); "रमेश को लिख दो" → "कितने रुपये?" (how much?). Nothing is saved until both are known. |
+| **Unclear answer to a confirmation** ("हो हो हो") | The same question is asked again, word for word. Nothing is saved on a guess. |
+| **Deducting from an account that doesn't exist** | "अमन नाम का कोई खाता नहीं है, कुछ नहीं घटाया" (no account, nothing deducted). It offers to open one with an advance, and only does so after a "हाँ". |
+| **AI says "saved" or invents a number** | An honesty guard in code: a reply that claims an action no tool performed, or quotes an amount nobody said, is replaced before it is spoken. |
 | **Wrong entry** | "गलत हो गया, हटा दो" removes the last entry and says what was removed. |
 | **Mixed languages / scripts** | Hinglish and Devanagari are the same customer: "Ramesh", "रमेश" and "Ramesh ji" are one account. |
 | **Speech-to-text slips** | Shop-vocabulary corrections (उदार→उधार, बागी→बाकी, "दो सो"→200) and a vocabulary prompt for the speech model. |

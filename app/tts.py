@@ -118,10 +118,41 @@ def _parler_tts(text: str, lang: str) -> dict:
 PROVIDERS = {"sarvam": _sarvam, "kokoro": _kokoro_tts, "parler": _parler_tts}
 
 
+def _to_mp3(out: dict) -> dict:
+    """WAV is ~48 KB per second of speech; MP3 at 48 kbit/s is ~6 KB. Over a phone network / tunnel that is
+    the difference between hearing the reply now or in 2-3 s. Falls back to WAV if encoding fails."""
+    if env("TTS_FORMAT", "mp3") != "mp3" or out.get("mime") != "audio/wav" or not out.get("audio_b64"):
+        return out
+    try:
+        import base64
+        import io
+
+        import av
+
+        src = av.open(io.BytesIO(base64.b64decode(out["audio_b64"])), format="wav")
+        dst_buf = io.BytesIO()
+        dst = av.open(dst_buf, mode="w", format="mp3")
+        stream = dst.add_stream("libmp3lame", rate=src.streams.audio[0].rate)
+        stream.bit_rate = 48000
+        stream.layout = "mono"
+        for frame in src.decode(audio=0):
+            frame.pts = None
+            for pkt in stream.encode(frame):
+                dst.mux(pkt)
+        for pkt in stream.encode(None):
+            dst.mux(pkt)
+        dst.close()
+        src.close()
+        return {**out, "audio_b64": base64.b64encode(dst_buf.getvalue()).decode(), "mime": "audio/mpeg"}
+    except Exception as e:
+        log.warning("mp3 encode failed, sending wav: %s", e)
+        return out
+
+
 def speak(text: str, lang: str) -> dict:
     for name in order("TTS_ORDER", DEFAULT_TTS_ORDER):
         try:
-            out = PROVIDERS[name](text, lang)
+            out = _to_mp3(PROVIDERS[name](text, lang))
             out["provider"] = name
             return out
         except Exception as e:
