@@ -24,7 +24,7 @@ from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import llm, rules, stt, tts
+from . import khata as khata_brain, llm, rules, stt, tts
 from .knowledge import facts_block, unlisted_numbers
 from .config import ROOT, TOOLS_ENABLED, env, system_for, DEFAULT_STT_ORDER, DEFAULT_TTS_ORDER
 
@@ -38,21 +38,38 @@ app.include_router(vision_router)
 
 @app.on_event("startup")
 def _warm_local_models():
-    """Load local TTS in the background at boot so the first user doesn't pay the load time."""
+    """Load the on-device models in the background at boot, ONE AFTER ANOTHER (parallel first imports of
+    transformers race and fail), so the first customer doesn't pay the load time."""
     import threading
 
-    def warm():
-        for lang in ("hi-IN", "en-IN"):
-            try:
-                tts.PROVIDERS["kokoro"]("नमस्ते" if lang == "hi-IN" else "Hello", lang)
-            except Exception as e:  # warming is best-effort
-                logging.warning("warmup kokoro %s failed: %s", lang, e)
-        logging.info("local TTS warm")
+    try:  # same for PyTorch (NLU embeddings, Kokoro voice): never more threads than the CPU quota
+        import torch
+        from .config import cpu_budget
+        torch.set_num_threads(cpu_budget())
+        logging.info("CPU budget: %d threads", cpu_budget())
+    except Exception:
+        pass
 
-    if "kokoro" in env("TTS_ORDER", DEFAULT_TTS_ORDER):
-        threading.Thread(target=warm, daemon=True).start()
-    if "local" in env("STT_ORDER", DEFAULT_STT_ORDER):  # hedge partner for slow cloud STT
-        threading.Thread(target=stt.warm_local, daemon=True).start()
+    def warm():
+        if "kokoro" in env("TTS_ORDER", DEFAULT_TTS_ORDER):
+            for lang in ("hi-IN", "en-IN"):
+                try:
+                    tts.PROVIDERS["kokoro"]("नमस्ते" if lang == "hi-IN" else "Hello", lang)
+                except Exception as e:  # warming is best-effort
+                    logging.warning("warmup kokoro %s failed: %s", lang, e)
+            logging.info("local TTS warm")
+        try:
+            from . import nlu
+            nlu.judge_semantic(["रमेश को पाँच सौ लिख दो"])
+            nlu.judge_lexical(["रमेश को पाँच सौ लिख दो"])
+            logging.info("NLU warm")
+        except Exception as e:
+            logging.warning("NLU warm-up failed: %s", e)
+        if "local" in env("STT_ORDER", DEFAULT_STT_ORDER):  # hedge partner for slow cloud STT
+            stt.warm_local()
+
+    threading.Thread(target=warm, daemon=True).start()
+
 
 # Access key for public tunnels: open https://<tunnel>/?key=<DEMO_KEY> once; a cookie remembers it.
 # Empty DEMO_KEY = no protection (fine on localhost).
@@ -131,7 +148,7 @@ def _safe_chunk(chunk: str, facts: str, lang: str, tool_used: bool) -> str | Non
 
 
 # ---------- deterministic routing (code decides, not the LLM) ----------
-SHORT_CLIP_SEC = 1.6  # below this, pin STT to the previous turn's language
+SHORT_CLIP_SEC = 2.5  # below this, pin STT to the previous turn's language ("हो हो हो" ~1.8 s)
 
 
 def _route(shop: str, transcript: str):
@@ -201,6 +218,20 @@ _ASK_LINE = {"hi-IN": "हिसाब के लिए पूछिए, जै�
 def _numbers(text: str) -> set[str]:
     from . import tools as T
     return set(re.findall(r"\d+(?:\.\d+)?", T.normalize_numbers(text).replace(",", "")))
+
+
+_LEDGER_TALK = re.compile(r"(बकाया|उधार|जमा|चुका|चुकता|खाते|खाता|हिसाब|बाकी|भुगतान|लौटा|owes?\b|owed|dues?\b|"
+                          r"balance|paid|payment|credit|account|ledger|khata|udhaar|baaki|hisaab)", re.I)
+_CHAT_LINE = {"hi-IN": "खाते की जानकारी के लिए सीधे पूछिए, जैसे: रमेश का कितना बाकी है?",
+              "en-IN": "For the credit book, ask directly, for example: how much does Ramesh owe?"}
+
+
+def _chat_guard(chunk: str, lang: str):
+    """Chat mode has NO access to the credit book, so any sentence about dues/payments is invented."""
+    if _LEDGER_TALK.search(chunk):
+        logging.warning("blocked ledger talk in chat mode: %r", chunk[:120])
+        return _CHAT_LINE.get(lang, _CHAT_LINE["hi-IN"]), True
+    return chunk, False
 
 
 def _guard(chunk: str, user_text: str, tool_events: list[dict], lang: str):
@@ -332,37 +363,32 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
         spoken = []  # what was actually sent to TTS (goes back as history)
         tool_events = []
         blocked = False  # once a reply is caught claiming/inventing something, the rest of it is dropped
-        if not llm.available():  # offline mode: rule-based brain, same tools, template replies
+        # 1) the khata brain: models propose, judges + code verify, tools compute, templates reply
+        use_llm = bool(llm.available())
+        try:
+            k = khata_brain.handle(heard["text"], lang, shop, use_llm=use_llm)
+        except Exception as e:  # never lose a turn to a brain error: fall back to the simple rules
+            logging.exception("khata brain failed: %s", e)
             evs, reply_text = _offline_turn(shop, heard["text"], lang)
-            for e in evs:
+            k = {"kind": "ledger", "events": evs, "reply": reply_text}
+        if k["kind"] == "ledger" or not use_llm:
+            reply_text = k["reply"] if k["kind"] == "ledger" else rules.reply("help", {}, {}, lang)
+            for e in k["events"]:
                 yield json.dumps({"type": "tool", **e}, ensure_ascii=False, default=str) + "\n"
-            chunks = split_sentences(reply_text)
-            for c in chunks:
+            for c in split_sentences(reply_text):
                 yield json.dumps({"type": "chunk", "text": c}, ensure_ascii=False) + "\n"
-            yield json.dumps({"type": "done", "reply": reply_text, "llm": "offline-rules",
+            yield json.dumps({"type": "done", "reply": reply_text, "llm": "khata-" + ("llm" if use_llm else "offline"),
                               "llm_first_chunk_sec": round(time.perf_counter() - t1, 2),
                               "llm_total_sec": round(time.perf_counter() - t1, 2)}, ensure_ascii=False) + "\n"
             return
-        again = _reask(shop, heard["text"], lang)
-        if again:
-            yield json.dumps({"type": "chunk", "text": again}, ensure_ascii=False) + "\n"
-            yield json.dumps({"type": "done", "reply": again, "llm": "reask"}, ensure_ascii=False) + "\n"
-            return
-        pre_tools, force = _route(shop, heard["text"])
-        for name, targs, tres in pre_tools or []:
-            tool_used = True
-            tool_events.append({"name": name, "result": tres})
-            yield json.dumps({"type": "tool", "name": name, "args": targs, "result": tres},
-                             ensure_ascii=False) + "\n"
+        # 2) not about the credit book: plain conversation, NO tools, honesty guard on every sentence
+        system = (system_for(lang, tools=False) + facts + " You have NO access to the shop's credit book in this "
+                  "conversation: never say anything about any customer's dues, payments or balance. If asked, tell "
+                  "them to ask directly, e.g. 'Ramesh ka kitna baaki hai?'.")
         try:
-            for ev in llm.stream_turn(hist, system, use_tools=TOOLS_ENABLED, shop=shop,
-                                      force_tool=force, pre_tools=pre_tools):
+            for ev in llm.stream_turn(hist, system, use_tools=False, shop=shop):
                 provider = ev["provider"]
-                if ev["type"] == "tool":  # optional event; the UI may ignore it
-                    tool_used = True
-                    tool_events.append({"name": ev["name"], "result": ev["result"]})
-                    yield json.dumps({"type": "tool", "name": ev["name"], "args": ev["args"],
-                                      "result": ev["result"]}, ensure_ascii=False) + "\n"
+                if ev["type"] == "tool":
                     continue
                 piece = ev["text"]
                 buf += piece
@@ -375,6 +401,8 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
                     if not chunk or blocked:
                         continue
                     chunk, blocked = _guard(chunk, heard["text"], tool_events, lang)
+                    if not blocked:
+                        chunk, blocked = _chat_guard(chunk, lang)
                     first_at = first_at or round(time.perf_counter() - t1, 2)
                     n += 1
                     spoken.append(chunk)
@@ -394,6 +422,8 @@ def turn_stream(audio: UploadFile = File(...), history: str = Form("[]"), shop: 
         last = _safe_chunk(buf.strip(), facts, lang, tool_used) if (buf.strip() and not blocked) else None
         if last:
             last, blocked = _guard(last, heard["text"], tool_events, lang)
+            if not blocked:
+                last, blocked = _chat_guard(last, lang)
         if not last and not spoken:  # the model said nothing: never leave the user in silence
             last = "Yes, go ahead." if lang == "en-IN" else "जी, बताइए।"
         if last:
@@ -427,12 +457,12 @@ def khata(shop: str = "demo"):
     finally:
         T.SHOP.reset(token)
     today = T.run("ledger_summary", {}, shop=shop)
-    pend = T.pending(shop)
+    plan = khata_brain._load_plan(shop)
     return {"customers": customers,
             "total_due": T.money(sum((T.Decimal(str(c["balance_due"])) for c in customers
                                       if float(c["balance_due"]) > 0), T.Decimal(0))),
             "today": {k: today.get(k) for k in ("udhaar_given", "payments_received", "entries")},
-            "pending": {k: pend.get(k) for k in ("person", "kind", "amount")} if pend else None}
+            "pending": {"text": khata_brain.plan_question(plan["plan"], "hi-IN"), "count": len(plan["plan"])} if plan else None}
 
 
 @app.get("/api/tools/state")

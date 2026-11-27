@@ -275,14 +275,26 @@ _DEVA = dict(zip("अआइईउऊएऐओऔकखगघचछजझटठ�
                   "v", "sh", "sh", "s", "h", "l"]))
 
 
+_NUKTA = {"ज़": "z", "\u095b": "z", "फ़": "f", "\u095e": "f", "क़": "k", "\u0958": "k", "ख़": "kh",
+          "\u0959": "kh", "ग़": "g", "\u095a": "g", "ड़": "r", "\u095c": "r", "ढ़": "rh", "\u095d": "rh"}
+
+
 def _name_key(name: str) -> str:
     """Script- and spelling-tolerant key: 'Ramesh ji' / 'रमेश' / 'ramesh' -> 'rmsh'."""
     s = name.strip().lower()
-    s = re.sub(r"(जी|भाई|भैया|दीदी|साहब)$", "", s).strip()
+    s = re.sub(r"(जी|भाई|भैया|दीदी|साहब|बाई|बहन)$", "", s).strip()
     s = re.sub(_HONORIFICS, "", s)
+    if len(s) > 4:                       # Bhojpuri affectionate suffix: रोहनवा / Rohanwa = Rohan
+        s = re.sub(r"(वा|wa|va)$", "", s)
+    for a, b in _NUKTA.items():          # ज़ -> z, फ़ -> f ... (both precomposed and with the nukta sign)
+        s = s.replace(a, b)
     s = "".join(_DEVA.get(c, c) for c in s)  # rough Devanagari -> Latin; other scripts stay as is
     s = re.sub(r"[^a-zঀ-෿]", "", s)
-    skel = re.sub(r"[aeiou]", "", s.replace("w", "v").replace("ee", "i").replace("oo", "u"))
+    # spellings people swap freely: ph/f, z/j, w/v; doubled letters (Sohham = Soham)
+    s = s.replace("ph", "f").replace("z", "j").replace("w", "v").replace("ee", "i").replace("oo", "u")
+    s = re.sub(r"(.)\1+", r"\1", s)
+    skel = re.sub(r"[aeiou]", "", s[:1]) + re.sub(r"[aeiouy]", "", s[1:])  # non-initial y acts like a vowel
+    skel = re.sub(r"(.)\1+", r"\1", skel)                                 # बबलू 'bbl' = Babloo 'bbl' -> 'bl'
     return skel or s
 
 
@@ -307,6 +319,20 @@ def _roman(name: str) -> str:
             out.append(ch)
     s = re.sub(r"[^a-z]", "", "".join(out))
     return re.sub(r"a$", "", s) if len(s) > 3 else s  # 'ramesha' -> 'ramesh'
+
+
+def names_match(a, b) -> bool:
+    """Same customer across scripts/spellings: consonant skeletons equal (Imran = इमरान = 'mrn'),
+    or very close; falls back to romanised prefix. Used by NLU, tests and validation."""
+    if not a or not b:
+        return False
+    if str(a).strip().lower() == str(b).strip().lower():
+        return True
+    ka, kb = _name_key(str(a)), _name_key(str(b))
+    if ka and kb and (ka == kb or (min(len(ka), len(kb)) >= 3 and difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.86)):
+        return True
+    ra, rb = _roman(a), _roman(b)
+    return bool(ra and rb) and len(ra) >= 4 and len(rb) >= 4 and ra[:4] == rb[:4]
 
 
 def _similar_people(book: dict, person: str) -> list[str]:

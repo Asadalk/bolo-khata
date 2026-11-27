@@ -24,6 +24,7 @@ RUN pip install -r requirements.txt \
 
 COPY app ./app
 COPY knowledge ./knowledge
+COPY nlu/data/bank.jsonl ./nlu/data/bank.jsonl
 COPY scripts/download_models.py ./scripts/download_models.py
 RUN TTS_DEVICE=cpu python scripts/download_models.py
 

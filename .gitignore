@@ -6,7 +6,7 @@ env-ocr/
 models/
 tools/
 # runtime data, logs, test output
-data/
+/data/
 samples/
 *.log
 *.pid

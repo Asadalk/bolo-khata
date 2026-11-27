@@ -62,3 +62,24 @@ def system_for(lang: str, base: str = SYSTEM_PROMPT, tools: bool = False) -> str
     if tools:
         base = base + " " + TOOL_RULES
     return base + (f" The user is speaking {name}. Reply ONLY in {name}." if name else "")
+
+
+def cpu_budget() -> int:
+    """CPUs this process may really use. In Docker with --cpus / compose limits, os.cpu_count() still reports
+    every host core; starting that many threads under a smaller quota makes everything SLOWER (throttling)."""
+    n = os.cpu_count() or 4
+    try:
+        n = min(n, len(os.sched_getaffinity(0)))
+    except Exception:
+        pass
+    for path in ("/sys/fs/cgroup/cpu.max", "/sys/fs/cgroup/cpu/cpu.cfs_quota_us"):
+        try:
+            txt = Path(path).read_text().split()
+            if path.endswith("cpu.max") and txt[0] != "max":
+                n = min(n, max(1, int(int(txt[0]) / int(txt[1]))))
+            elif path.endswith("quota_us") and int(txt[0]) > 0:
+                period = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us").read_text())
+                n = min(n, max(1, int(txt[0]) // period))
+        except Exception:
+            continue
+    return max(1, min(n, int(env("MAX_THREADS", "8"))))

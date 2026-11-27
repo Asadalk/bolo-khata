@@ -67,8 +67,40 @@ moment you interrupt it**.
 | **Speech-to-text slips** | Shop-vocabulary corrections (उदार→उधार, बागी→बाकी, "दो सो"→200) and a vocabulary prompt for the speech model. |
 | **Very short answers** ("हाँ") | Kept in the previous turn's language, so a one-word yes isn't mistaken for another language. |
 | **Noise / no speech** | A voice detector ignores short noises; unclear audio gets "थोड़ा दोबारा बोलिए" instead of a guess. |
-| **Cloud service slow or down** | Every network call has a timeout; cloud speech-to-text races on-device Whisper; if every AI provider fails, the offline khata engine answers. |
+| **Cloud service slow or down** | Every network call has a timeout; cloud speech-to-text races on-device Whisper; if every AI provider fails, the offline judges answer. |
 | **Money maths** | **All arithmetic is done in code** (Python `Decimal`), never by an AI model. AI models never claim "saved" unless the save really happened. |
+
+---
+
+## 🧠 How it understands (and why it can't lie about money)
+
+**Models understand, code decides, code calculates.** No model is allowed to save anything or to say a number:
+
+1. The sentence is split into clauses ("रमेश से 300 हटाओ **और** राजू में 300 जोड़ो" → two instructions).
+2. Independent **judges** vote on each clause:
+   - **semantic** – multilingual sentence embeddings (`multilingual-e5-small`) compared with ~660 example sentences
+     in 12 regional styles (Bhojpuri, Haryanvi, Marwari, Bambaiya, Dakhni, Hinglish, English, …);
+   - **lexical** – character n-grams, robust to spelling;
+   - **grammar cues** – direction from the postposition and verb (को/में + जोड़ = credit, ने + दिए / से + हटा = payment);
+   - **LLM** (when a large local model is available) – fills a JSON form (intent, name, amount); it may copy numbers
+     that were said, never compute. Code checks the name and amount were **actually said**, and the other judges must agree.
+   Customer names and amounts are masked before judging, so judges decide on the *shape* of the sentence, not on who.
+3. **Code decides:** execute only if the judges agree with enough margin, the direction (credit/payment) was said,
+   and nothing is ambiguous ("2 packet, 20 rupees" → each or total? it asks). New customers, similar names
+   (Ramesh/Rakesh), missing accounts and amounts over ₹2000 are always read back first.
+4. **Tools compute** (Python `Decimal`), and the reply is a **template filled with the tool's numbers**.
+
+Measured on held-out shopkeeper sentences (`nlu/eval.py`; "wrong" = the system *executed* something the user did not mean):
+
+| | correct | wrong action executed |
+|---|---|---|
+| keyword rules (our first version) | 64% | 8.5% |
+| **offline judges** (no keys, laptop CPU) | **92%** | **0.7%** |
+| offline judges, real speech-recognition noise | 86% | 0.9% |
+| **judges + large local LLM** | **95%** | **0.0%** |
+
+Things we tried and dropped because they measured worse: small LLMs (1.5B–4B) as judges (up to 16% wrong actions),
+a cloud LLM as judge (18% wrong), training the judges on noisy transcripts (lower accuracy).
 
 ---
 
@@ -96,8 +128,8 @@ flowchart LR
 
 | Part | On-device (default, free) | Cloud / GPU (optional) |
 |---|---|---|
-| Speech-to-text | faster-whisper `small` (CPU, int8) | Sarvam Saarika, Whisper large-v3 on GPU |
-| Understanding | rule-based khata engine | Sarvam-105B / Groq / Gemini / any local llama.cpp model, with tool calling |
+| Speech-to-text | Whisper-small + a Hindi fine-tune of Whisper-small (CPU, int8) | Sarvam Saarika, Whisper large-v3 on GPU |
+| Understanding | 3 voting judges: sentence embeddings, character n-grams, grammar cues | + a large LLM as a 4th judge (fills a JSON form only; verified by the others) |
 | Voice | Kokoro-82M (Hindi + English) | Sarvam Bulbul (11 Indian languages) |
 | Camera | n/a | IndicPhotoOCR 2.0 (YOLO11n detector + EfficientNetV2-L script ID + PARSeq) |
 
@@ -128,6 +160,8 @@ python scripts/test_khata_flow.py http://localhost:8000   # 11-turn spoken shopk
 python scripts/test_integrated.py  http://localhost:8000   # grounded facts, tools, small talk
 python scripts/eval_tools.py                               # tool choice / arguments / numbers
 python scripts/eval_grounding.py --no-llm                  # helpline lookup
+python nlu/eval.py --split test --systems old,offline      # understanding: accuracy and wrong-action rate
+python scripts/test_brain.py http://localhost:8000          # multi-commands, pronouns, dialect, traps
 ```
 The tests synthesise spoken Hindi with Kokoro and send it through the real `/api/turn_stream` endpoint.
 
@@ -136,7 +170,8 @@ The tests synthesise spoken Hindi with Kokoro and send it through the real `/api
 ## 📁 Layout
 
 ```
-app/        main.py (API) · rules.py (offline khata engine) · tools.py (ledger, confirmations, reminders)
+app/        main.py (API) · khata.py (turn: understand -> decide -> tools -> reply) · nlu.py (judges + vote)
+            rules.py (reply templates, number/amount parsing) · tools.py (ledger, confirmations, reminders)
             stt.py · llm.py · tts.py · knowledge.py (verified helplines) · vision.py, routes_vision.py (camera)
 web/        index.html (hands-free voice UI + khata panel) · camera.js · vendor/ (Silero VAD, ONNX runtime)
 knowledge/  curated, source-linked helpline / portal data
@@ -148,6 +183,8 @@ scripts/    model download, tests, helper scripts
 
 Our code was written during the hackathon. It builds on open models and libraries:
 [faster-whisper](https://github.com/SYSTRAN/faster-whisper),
+[whisper-hindi-small](https://huggingface.co/vasista22/whisper-hindi-small) (Apache-2.0, Speech Lab IIT Madras),
+[multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT),
 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0),
 [Silero VAD](https://github.com/snakers4/silero-vad) via [vad-web](https://github.com/ricky0123/vad),
 [IndicPhotoOCR](https://github.com/Bhashini-IITJ/IndicPhotoOCR) (optional; its YOLO detector uses

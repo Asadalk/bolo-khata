@@ -1,0 +1,50 @@
+{"text": "Rohan में 500 जोड़ो।", "actions": [{"intent": "credit", "person": "Rohan", "amount": 500}], "style": "hand"}
+{"text": "अब ये सोहम के खाते में ₹200 जोड़ो।", "actions": [{"intent": "credit", "person": "Soham", "amount": 200}], "style": "hand"}
+{"text": "पूरा कितना दुकान में बकाया है?", "actions": [{"intent": "total"}], "style": "hand"}
+{"text": "सोहम के खाता में कितना बकाया है?", "actions": [{"intent": "balance", "person": "Soham"}], "style": "hand"}
+{"text": "तो सोहम का खाता बनाओ और उसमें 200 जोड़ो।", "actions": [{"intent": "credit", "person": "Soham", "amount": 200}], "style": "hand"}
+{"text": "अब बताओ कि कितना पूरा दुकान का कितना बकाया है।", "actions": [{"intent": "total"}], "style": "hand"}
+{"text": "ठीक है, अब तेरह रुपये रोहन के खाता में से हटा दो।", "actions": [{"intent": "payment", "person": "Rohan", "amount": 13}], "style": "hand"}
+{"text": "हम्म, एक काम करो।", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "अमन के खाते में से दो सौ रुपये घटाओ।", "actions": [{"intent": "payment", "person": "Aman", "amount": 200}], "style": "hand"}
+{"text": "Aman का पहले कितना था?", "actions": [{"intent": "balance", "person": "Aman"}], "style": "hand"}
+{"text": "और पहले रोहन का कितना था?", "actions": [{"intent": "balance", "person": "Rohan"}], "style": "hand"}
+{"text": "तो उसके 500 हटा दो", "actions": [{"intent": "payment", "person": "<prev>", "amount": 500}], "style": "hand"}
+{"text": "उसका कितना बाकी है?", "actions": [{"intent": "balance", "person": "<prev>"}], "style": "hand"}
+{"text": "उसको 200 और लिख दो", "actions": [{"intent": "credit", "person": "<prev>", "amount": 200}], "style": "hand"}
+{"text": "रमेश से 300 हटाओ और राजू में 300 जोड़ो", "actions": [{"intent": "payment", "person": "Ramesh", "amount": 300}, {"intent": "credit", "person": "Raju", "amount": 300}], "style": "hand"}
+{"text": "Sunita ne 500 diye, aur Imran ko 250 likh do", "actions": [{"intent": "payment", "person": "Sunita", "amount": 500}, {"intent": "credit", "person": "Imran", "amount": 250}], "style": "hand"}
+{"text": "गीता को 100 लिखो फिर दीपक से 50 काट दो", "actions": [{"intent": "credit", "person": "Geeta", "amount": 100}, {"intent": "payment", "person": "Deepak", "amount": 50}], "style": "hand"}
+{"text": "Add 300 to Pooja and Vikram paid 150", "actions": [{"intent": "credit", "person": "Pooja", "amount": 300}, {"intent": "payment", "person": "Vikram", "amount": 150}], "style": "hand"}
+{"text": "राजू को 5 किलो चावल 40 रुपये किलो लिख दो", "actions": [{"intent": "credit", "person": "Raju", "amount": 200}], "style": "hand"}
+{"text": "पिंकी ने दो लीटर दूध लिया पचपन रुपये लीटर", "actions": [{"intent": "credit", "person": "Pinky", "amount": 110}], "style": "hand"}
+{"text": "मोहन के खाते में आधा किलो घी छह सौ रुपये किलो", "actions": [{"intent": "credit", "person": "Mohan", "amount": 300}], "style": "hand"}
+{"text": "सोहम पे कितना चढ़ा है?", "actions": [{"intent": "balance", "person": "Soham"}], "style": "hand"}
+{"text": "रोहनवा का केतना बाकी बा?", "actions": [{"intent": "balance", "person": "Rohan"}], "style": "hand"}
+{"text": "दीपक के नाम पे तीन सौ चढ़ा दो", "actions": [{"intent": "credit", "person": "Deepak", "amount": 300}], "style": "hand"}
+{"text": "हरीश ने पाँच सौ जमा करवाए", "actions": [{"intent": "payment", "person": "Harish", "amount": 500}], "style": "hand"}
+{"text": "नाज़िया का हिसाब साफ कर दो, उसने पूरे 400 दे दिए", "actions": [{"intent": "payment", "person": "Nazia", "amount": 400}], "style": "hand"}
+{"text": "Rekha ka 150 minus kar do", "actions": [{"intent": "payment", "person": "Rekha", "amount": 150}], "style": "hand"}
+{"text": "prakash ke account mein 600 plus karo", "actions": [{"intent": "credit", "person": "Prakash", "amount": 600}], "style": "hand"}
+{"text": "हाँ जी बिल्कुल", "actions": [{"intent": "yes"}], "style": "hand"}
+{"text": "जी", "actions": [{"intent": "yes"}], "style": "hand"}
+{"text": "ठीक है, कर दो", "actions": [{"intent": "yes"}], "style": "hand"}
+{"text": "हां हां सही है", "actions": [{"intent": "yes"}], "style": "hand"}
+{"text": "haan bhai likh do", "actions": [{"intent": "yes"}], "style": "hand"}
+{"text": "नहीं रहने दो", "actions": [{"intent": "no"}], "style": "hand"}
+{"text": "मत करो", "actions": [{"intent": "no"}], "style": "hand"}
+{"text": "ना ना, गलत है", "actions": [{"intent": "no"}], "style": "hand"}
+{"text": "nahi cancel karo", "actions": [{"intent": "no"}], "style": "hand"}
+{"text": "पिछली एंट्री गलत है, मिटा दो", "actions": [{"intent": "undo"}], "style": "hand"}
+{"text": "जो अभी लिखा वो हटा दो", "actions": [{"intent": "undo"}], "style": "hand"}
+{"text": "आज कितना माल उधार गया और कितना पैसा आया?", "actions": [{"intent": "summary"}], "style": "hand"}
+{"text": "सबका मिला के कितना बाकी है", "actions": [{"intent": "total"}], "style": "hand"}
+{"text": "रोहन को पैसे के लिए याद दिला दो", "actions": [{"intent": "remind", "person": "Rohan"}], "style": "hand"}
+{"text": "Shabnam ko reminder bhej do", "actions": [{"intent": "remind", "person": "Shabnam"}], "style": "hand"}
+{"text": "रमेश तो अच्छा आदमी है", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "500 का नोट खुला है क्या?", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "दूध कितने का है आजकल?", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "कल 10 बजे दुकान खोलना है", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "बिजली के बिल की शिकायत का नंबर बताओ", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "आज बहुत गर्मी है", "actions": [{"intent": "other"}], "style": "hand"}
+{"text": "Ramesh bhai aaj nahi aaye", "actions": [{"intent": "other"}], "style": "hand"}

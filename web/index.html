@@ -346,7 +346,7 @@ async function refreshKhata() {
     $('kPaid').textContent = rs(k.today.payments_received);
     const pend = $('pend');
     if (k.pending) {
-      pend.textContent = `⏳ पुष्टि बाकी: ${k.pending.person} ${rs(k.pending.amount)} ${k.pending.kind === 'credit' ? 'उधार' : 'जमा'} · "हाँ" या "ना" बोलिए`;
+      pend.textContent = '⏳ ' + (k.pending.text || 'पुष्टि बाकी · say हाँ or ना');
       pend.style.display = 'block';
     } else pend.style.display = 'none';
     $('ktoggle').textContent = `${$('cust').classList.contains('closed') ? '▸' : '▾'} ग्राहक · Customers (${k.customers.length})`;

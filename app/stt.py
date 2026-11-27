@@ -47,30 +47,57 @@ def _groq(audio: bytes, filename: str, lang_hint: str = "") -> dict:
     return {"text": res.text, "lang": _whisper_lang(lang)}
 
 
-def _local(audio: bytes, filename: str, lang_hint: str = "") -> dict:
-    global _local_model
-    from faster_whisper import WhisperModel
+def _threads() -> int:
+    """Too many threads make CPU decoding SLOWER (they fight); a laptop has 4-8 cores anyway."""
+    from .config import cpu_budget
+    return int(env("WHISPER_THREADS") or cpu_budget())
 
+
+_hi_model = None
+HI_MODEL_DIR = ROOT / "models" / "whisper" / "hindi-small-ct2"   # vasista22/whisper-hindi-small, int8
+
+
+def _local(audio: bytes, filename: str, lang_hint: str = "") -> dict:
+    """On-device speech-to-text.
+    GPU: Whisper large-v3 (fine for Hindi). CPU (laptop / keyless Docker): Whisper-small for language detection and
+    non-Hindi speech, plus a Hindi fine-tune of Whisper-small (IIT Madras, vasista22/whisper-hindi-small) for Hindi -
+    same size and speed, ~15x fewer errors on shop sentences in our tests."""
+    global _local_model, _hi_model
+    from faster_whisper import WhisperModel, decode_audio
+
+    import ctranslate2
+    gpu = env("WHISPER_DEVICE", "auto") != "cpu" and ctranslate2.get_cuda_device_count() > 0
     if _local_model is None:
-        # GPU if there is one (large-v3 fp16); otherwise CPU int8 with a smaller model, so the app
-        # runs on any laptop with no keys (Docker / judge mode).
-        import ctranslate2
-        gpu = env("WHISPER_DEVICE", "auto") != "cpu" and ctranslate2.get_cuda_device_count() > 0
         model = env("LOCAL_WHISPER_MODEL") or ("large-v3" if gpu else "small")
         _local_model = WhisperModel(
             model, device="cuda" if gpu else "cpu", compute_type="float16" if gpu else "int8",
-            download_root=str(Path(env("WHISPER_DIR") or ROOT / "models" / "whisper")),
+            download_root=str(Path(env("WHISPER_DIR") or ROOT / "models" / "whisper")), cpu_threads=_threads(),
         )
         log.info("local Whisper %s on %s", model, "cuda" if gpu else "cpu")
+    hi_dir = Path(env("LOCAL_WHISPER_HI_MODEL") or HI_MODEL_DIR)
+    if _hi_model is None and not gpu and hi_dir.exists() and env("LOCAL_WHISPER_HI", "1") != "0":
+        _hi_model = WhisperModel(str(hi_dir), device="cpu", compute_type="int8", cpu_threads=_threads())
+        log.info("local Hindi Whisper %s on cpu", hi_dir.name)
+
     hint = (lang_hint or "")[:2] if re.fullmatch(r"[a-z]{2,3}-IN", lang_hint or "") else None
-    # Prime Whisper with the shop's vocabulary so it spells khata words right (small model on CPU otherwise
-    # writes "उदार" for उधार, "बागी" for बाकी, "सो" for सौ).
+    # Prime Whisper with the shop's vocabulary so it spells khata words right.
     prompt = env("WHISPER_PROMPT", "रमेश को पाँच सौ रुपये उधार लिख दो। सुरेश ने दो सौ रुपये लौटा दिए, जमा कर लो। "
                                    "कितना बाकी है? हिसाब, खाता, हज़ार, गलत हो गया, हाँ, नहीं।")
-    segments, info = _local_model.transcribe(io.BytesIO(audio), vad_filter=True, language=hint,
-                                             initial_prompt=prompt or None)
+    model, lang = _local_model, hint
+    if _hi_model is not None:
+        if lang is None:  # quick language check with the general model (encoder only)
+            try:
+                lang, prob, _ = _local_model.detect_language(decode_audio(io.BytesIO(audio)))
+            except Exception:
+                lang = None
+        if lang == "hi":
+            model = _hi_model
+    # the Hindi vocabulary prompt helps Hindi but makes English decoding retry (slow): only for Hindi / unknown
+    use_prompt = prompt if lang in (None, "hi") else None
+    segments, info = model.transcribe(io.BytesIO(audio), vad_filter=True, language=lang,
+                                      initial_prompt=use_prompt or None)
     text = " ".join(s.text.strip() for s in segments)
-    return {"text": text, "lang": _whisper_lang(info.language)}
+    return {"text": text, "lang": _whisper_lang(info.language), "model": "hindi-small" if model is _hi_model else "base"}
 
 
 _WHISPER_NAMES = {"hindi": "hi", "english": "en", "tamil": "ta", "telugu": "te", "bengali": "bn",
