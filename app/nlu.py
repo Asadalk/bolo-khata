@@ -225,7 +225,7 @@ _CUES = {
     "total": [r"(कुल|सब|सबका|सबको|पूरा|पूरी|पूरे|total|all|everyone|सारे).*(बाकी|बकाया|owe|due|pending|लेना)"],
     "summary": [r"(आज|today|aaj).*(कितना|how much|kitna|हिसाब)"],
     "undo": [r"(गलत|galat|undo|मिटा|mita|पिछली|पिछला|last entry|अभी लिखा)"],
-    "remind": [r"(याद|yaad|remind|reminder|रिमाइंडर|मैसेज|message|whatsapp)"],
+    "remind": [r"(याद|yaad|remind|reminder|रिमाइंडर|मैसेज|message|whatsapp|व्हाट्स|वाट्स|वॉट्स|व्हॉट्स|व्हाट्|whats ?app|watsapp|vatsap)"],
 }
 
 
@@ -434,7 +434,7 @@ def said_person(text: str, person: str | None) -> bool:
     if person == "<prev>":
         return bool(_PRONOUN.search(text))
     words = [w for w in re.findall(r"[^\s,.!?।]+", text) if w.lower() not in _NOT_NAME_WORDS]
-    return any(T.names_match(w, person) for w in words if len(T._name_key(w)) >= 2)
+    return any(T.names_match(w, person) for w in words if len(T._name_key(w)) >= 2 or len(T._roman(w)) >= 3)
 
 
 _CONFLICTS = {frozenset(p) for p in (("credit", "payment"), ("undo", "no"), ("yes", "no"), ("undo", "payment"))}

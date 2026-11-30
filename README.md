@@ -24,9 +24,11 @@ Open **http://localhost:8000**, tap ▶️, allow the microphone, and speak.
 - **No secret keys are needed.** Without keys the app runs in **offline mode**: on-device speech recognition
   (Whisper), an on-device khata engine (rules, no AI model), and an on-device voice (Kokoro). A banner says which
   keys are missing.
-- The first build downloads about 1.5 GB (PyTorch CPU + the speech models are baked into the image), so it takes a few minutes.
+- The first build downloads about 1.5 GB (PyTorch CPU + the speech models are baked into the image), so the **first build takes 10-15 minutes** (it is a one-time download; later starts take seconds).
+- **Port 8000 already in use?** Run `PORT=8010 docker compose up --build` and open http://localhost:8010 instead.
   After that, the app starts in seconds and works without internet.
 - Optional keys (Sarvam, Groq, Gemini) go in a `.env` file next to `docker-compose.yml`. See [`.env.example`](.env.example).
+- **Use Google Chrome (or Edge).** We strongly recommend Chrome: Firefox on Linux has no good Hindi voice of its own and can read replies in a garbled robotic voice. Chrome plays the on-device Hindi voice correctly.
 - The microphone needs `localhost` or HTTPS (browser rule). `http://localhost:8000` works.
 
 ---

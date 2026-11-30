@@ -1,11 +1,11 @@
-# One command:  docker compose up --build      then open http://localhost:8000
+# One command:  docker compose up --build      then open http://localhost:8000  (port busy? PORT=8010 docker compose up --build)
 # Works with NO keys (offline mode). Optional keys go in a .env file next to this one (see .env.example).
 services:
   app:
     build: .
     image: bolo-khata:latest
     ports:
-      - "8000:8000"
+      - "${PORT:-8000}:8000"
     environment:
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}

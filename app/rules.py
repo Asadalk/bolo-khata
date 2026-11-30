@@ -34,7 +34,7 @@ YESTERDAY = re.compile(r"(कल का|पिछले दिन|kal ka|yesterd
 TOTAL = re.compile(r"(कुल|सब|सबका|सारे|सभी|kul|sab|sabka|saare|total|everyone|all customers)", re.I)
 UNDO = re.compile(r"(गलत हो गया|गलत|हटा दो|हटाओ|मिटा|कैंसल|undo|galat|hata do|hatao|mita|cancel|remove last|delete last)", re.I)
 REMIND = re.compile(r"(याद दिला|या दिला|दिलाओ|दिलाना|दिला दो|रिमाइंडर|मैसेज भेज|yaad dila|yaad|dilao|dilana|"
-                    r"reminder|remind|message bhej|whatsapp)", re.I)
+                    r"reminder|remind|message bhej|whatsapp|व्हाट्स|वाट्स|वॉट्स|व्हॉट्स|व्हाट्|whats ?app|watsapp|vatsap)", re.I)
 HELP = re.compile(r"(क्या कर सकते|मदद|कैसे|help|what can you|kya kar sakte|madad|kaise)", re.I)
 
 
