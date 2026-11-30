@@ -330,9 +330,19 @@ def names_match(a, b) -> bool:
         return True
     ka, kb = _name_key(str(a)), _name_key(str(b))
     if ka and kb and (ka == kb or (min(len(ka), len(kb)) >= 3 and difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.86)):
+        if min(len(ka), len(kb)) <= 2:
+            # two consonants alone are weak evidence: बिल (bill) 'bl' == बबलू (Babloo) 'bl'. Demand the whole
+            # romanised spellings are also alike (Geeta/Gita .67, Raju/Rajoo ok, bil/babalu .44 rejected)
+            norm = lambda x: re.sub(r"(.)\1+", r"\1", _roman(x).replace("ee", "i").replace("oo", "u")  # noqa: E731
+                                    .replace("ph", "f").replace("z", "j").replace("w", "v"))
+            return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.6
         return True
     ra, rb = _roman(a), _roman(b)
-    return bool(ra and rb) and len(ra) >= 4 and len(rb) >= 4 and ra[:4] == rb[:4]
+    if not (ra and rb and len(ra) >= 4 and len(rb) >= 4):
+        return False
+    # a truncated / suffixed name (Ramesh vs Rameshji) - NOT merely the same first 4 letters (shabd 'word' != Shabnam)
+    short, long_ = sorted((ra, rb), key=len)
+    return long_.startswith(short) or ra[:6] == rb[:6]
 
 
 def _similar_people(book: dict, person: str) -> list[str]:
@@ -351,12 +361,19 @@ def _similar_people(book: dict, person: str) -> list[str]:
 
 
 def _match_person(book: dict, person: str):
-    """Existing key for this person, or None if it's a new name."""
+    """Existing key for this person, or None if it's a new name.
+    Uses names_match() (skeleton equal, or very close AND long enough). The old rule - difflib ratio >= 0.8 on the
+    consonant skeletons - matched Meena ('mn') to Imran ('mrn') and credited the WRONG customer."""
     key = _name_key(str(person))
-    if key in book:
+    if key in book and names_match(person, book[key]["name"]):   # same key is NOT enough: बिल and बबलू share 'bl'
         return key
-    close = difflib.get_close_matches(key, list(book), n=1, cutoff=0.8)
-    return close[0] if close else None
+    best = None
+    for k, v in book.items():
+        if names_match(person, v["name"]):
+            r = difflib.SequenceMatcher(None, key, k).ratio()
+            if best is None or r > best[0]:
+                best = (r, k)
+    return best[1] if best else None
 
 
 def _find_person(book: dict, person: str, create: bool, display: str = ""):
@@ -374,6 +391,10 @@ def _find_person(book: dict, person: str, create: bool, display: str = ""):
     if not create:
         names = [v["name"] for v in book.values()]
         raise ToolError(f"no account for {person}" + (f"; known customers: {', '.join(names)}" if names else ""))
+    base, i = key, 2
+    while key in book:                       # a different customer with the same skeleton: never overwrite them
+        key = f"{base}#{i}"
+        i += 1
     book[key] = {"name": display or str(person).strip(), "entries": []}
     return key
 
@@ -664,10 +685,24 @@ def calculate(expression):
 # ---------------------------------------------------------------- deterministic turn routing
 # Decided in CODE, not by the LLM: (1) a short yes/no while an entry is pending commits/cancels it;
 # (2) a ledger-type sentence forces a tool call. The LLM otherwise sometimes just *says* "saved".
-_YES = re.compile(r"(^|\s)(हाँ|हां|हा|जी|हाँजी|सही|ठीक|बिल्कुल|कर दो|लिख दो|लिखो|haan|han|ha|haa|ji|sahi|theek|thik|"
-                  r"bilkul|yes|yeah|yep|ok|okay|correct|right|sure|confirm|ஆமா|ஆம்|হ্যাঁ|అవును|ಹೌದು|അതെ|होय|હા|ਹਾਂ|ହଁ)"
-                  r"(?=\s|$|[,.!?।])", re.I)
-_NO = re.compile(r"(^|\s)(नहीं|नही|ना|मत|गलत|रहने दो|कैंसल|nahi|nahin|na|mat|galat|rehne do|cancel|no|nope|wrong|"
+_YES_STRONG = re.compile(r"(^|\s)(हाँ|हां|हा|हाँजी|haan|han|ha|haa|yes|yeah|yep|ok|okay|confirm|ஆமா|ஆம்|হ্যাঁ|అవును|ಹೌದು|അതെ|होय|હા|ਹਾਂ|ହଁ)"
+                         r"(?=\s|$|[,.!?।])", re.I)
+_YES_WEAK = re.compile(r"(^|\s)(सही|ठीक|बिल्कुल|कर दो|लिख दो|लिखो|sahi|theek|thik|bilkul|correct|right|sure)"
+                       r"(?=\s|$|[,.!?।])", re.I)
+
+
+class _YesRe:
+    """Explicit yes words count in any short answer; weak ones only in <= 4 words:
+    'हम्म, रुको, अभी ठीक से समझूंगा' is hesitation, not a yes."""
+
+    def search(self, text):
+        if _YES_STRONG.search(text):
+            return True
+        return bool(_YES_WEAK.search(text)) and len(text.split()) <= 4
+
+
+_YES = _YesRe()
+_NO = re.compile(r"(^|\s)(नहीं|नही|ना|मत|गलत|रहने दो|कैंसल|नक्को|नको|नहिं|नहि|नइखे|नइखीं|छोड़ दो|छोड़ दीं|छोड़ो|मना|chhod do|chhodo|chod do|nahin|nahi|nahin|na|mat|galat|rehne do|cancel|nakko|nako|no|nope|wrong|"
                  r"இல்லை|না|కాదు|ಇಲ್ಲ|ഇല്ല|नाही|ના|ਨਹੀਂ|ନା)(?=\s|$|[,.!?।])", re.I)
 _NEW = re.compile(r"(नया|नई|नए|naya|nayi|new)", re.I)
 _LEDGER_STRONG = re.compile(r"(उधार|उधारी|बाकी|बाक़ी|बकाया|हिसाब|लौटा|जमा|वापस|खाता|खाते|खाते में|udhaar|udhar|baaki|baki|"
@@ -697,6 +732,8 @@ def confirm_reply(text: str, pend: dict):
     if nums and Decimal(str(pend.get("amount", 0))) not in nums:
         return None
     yes, no = bool(_YES.search(text)), bool(_NO.search(text))
+    if not yes and not no and len(text.split()) <= 2 and re.search(r"(^|\s)(जी|ji)(?=\s|$|[,.!?।])", text, re.I):
+        yes = True        # "जी" on its own means yes; inside "रुको जी" / "नहीं जी" it is only politeness
     words = re.findall(r"[^\s,.!?।]+", text)
     keys = {_name_key(w) for w in words}
 

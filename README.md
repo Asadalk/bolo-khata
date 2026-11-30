@@ -99,6 +99,11 @@ Measured on held-out shopkeeper sentences (`nlu/eval.py`; "wrong" = the system *
 | offline judges, real speech-recognition noise | 86% | 0.9% |
 | **judges + large local LLM** | **95%** | **0.0%** |
 
+**Long conversations, 14 dialect styles** (`nlu/RESULTS.md`): 56 conversations x 100+ messages (5,600+ messages) against a
+ground-truth ledger simulator. Offline keyless mode on a *fresh* suite we never tuned on: **51% exactly right, 25% asked
+"सही है?" first (safe), 14% not understood (safe, user repeats), 0 genuine wrong ledger changes.** About a quarter of
+messages in regional dialects are not handled perfectly yet, which is why anything risky is read back before saving.
+
 Things we tried and dropped because they measured worse: small LLMs (1.5B–4B) as judges (up to 16% wrong actions),
 a cloud LLM as judge (18% wrong), training the judges on noisy transcripts (lower accuracy).
 
@@ -162,6 +167,7 @@ python scripts/eval_tools.py                               # tool choice / argum
 python scripts/eval_grounding.py --no-llm                  # helpline lookup
 python nlu/eval.py --split test --systems old,offline      # understanding: accuracy and wrong-action rate
 python scripts/test_brain.py http://localhost:8000          # multi-commands, pronouns, dialect, traps
+python nlu/run_convs.py --mode offline --run forced        # 100+-message dialect conversations (see nlu/RESULTS.md)
 ```
 The tests synthesise spoken Hindi with Kokoro and send it through the real `/api/turn_stream` endpoint.
 

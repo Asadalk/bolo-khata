@@ -107,12 +107,13 @@ def _name(text: str):
                 j -= 1
             if j >= 0 and low[j] not in NOT_NAMES and not re.fullmatch(r"\d+(\.\d+)?", low[j]):
                 return w[j]
-    m = re.search(r"\b(?:to|for|remind|from|does|of)\s+([A-Za-z]+)", text, re.I)
+    # English names are Capitalised in speech-to-text output; lower-case words after "to/for" ("to pay") are not names
+    m = re.search(r"\b(?:to|for|remind|from|does|of)\s+([A-Z][a-z]+)", text)
     if m and m.group(1).lower() not in NOT_NAMES:
-        return m.group(1).capitalize()
-    m = re.search(r"\b([A-Za-z]+)\s+(?:paid|owes|took|returned|has|gave)\b", text, re.I)
+        return m.group(1)
+    m = re.search(r"\b([A-Z][a-z]+)\s+(?:paid|owes|took|returned|has|gave)\b", text)
     if m and m.group(1).lower() not in NOT_NAMES:
-        return m.group(1).capitalize()
+        return m.group(1)
     return None
 
 
@@ -182,6 +183,10 @@ def reply(tool: str, args: dict, res: dict, lang: str) -> str:
             return "Please say the amount once more, just the total." if en else "कुल कितने रुपये? एक बार फिर बताइए।"
         return f"How much for {p}?" if (en and p) else ("How much?" if en else (f"{p} के कितने रुपये?" if p else "कितने रुपये?"))
 
+    if res.get("needs_confirmation") and tool in ("ledger_balance", "payment_reminder"):
+        heard, cands = res.get("heard_name") or args.get("person", ""), res.get("candidates") or []
+        return (f"No account for {heard}. Did you mean {' or '.join(cands)}?" if en else
+                f"{heard} नाम का कोई खाता नहीं मिला। क्या आपका मतलब {' या '.join(cands)} से है?")
     if res.get("needs_confirmation"):
         pend = res.get("pending", {})
         amt, kind = _r(pend.get("amount", 0)), pend.get("kind")

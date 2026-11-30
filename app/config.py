@@ -82,4 +82,5 @@ def cpu_budget() -> int:
                 n = min(n, max(1, int(txt[0]) // period))
         except Exception:
             continue
-    return max(1, min(n, int(env("MAX_THREADS", "8"))))
+    cap = int(env("MAX_THREADS", "0"))      # 0 = no fixed cap: use every CPU the machine / container really offers
+    return max(1, min(n, cap) if cap > 0 else n)

@@ -111,6 +111,11 @@ def _ask_line(a: dict, lang: str) -> str:
 
 
 # ------------------------------------------------------------------ confirmation of a pending plan
+def _consistent(t: str, answer: str) -> bool:
+    """A judge said yes/no, but the sentence also contains the OPPOSITE explicit word ("हौ, नक्को"): don't act."""
+    return not (T._NO.search(t) if answer == "yes" else T._YES.search(t))
+
+
 def _answer(text: str, plan: dict, use_llm: bool = False):
     """yes / no / a chosen candidate name, or None if this isn't an answer."""
     t = rules.fix_asr(text)
@@ -127,11 +132,12 @@ def _answer(text: str, plan: dict, use_llm: bool = False):
     if len(t.split()) <= 5:  # short dialect answers ("बस छोड़ दो", "हव"): ask a judge, strictly
         if use_llm:
             acts = nlu.judge_llm(text) or []
-            if len(acts) == 1 and acts[0]["intent"] in ("yes", "no"):
+            if len(acts) == 1 and acts[0]["intent"] in ("yes", "no") and _consistent(t, acts[0]["intent"]):
                 return {"answer": acts[0]["intent"]}
             return None
         r = nlu._understand_offline(text, [], None, None)["actions"]
-        if r and r[0]["intent"] in ("yes", "no") and r[0].get("margin", 0) >= 0.15 and r[0].get("score", 0) >= 0.6:
+        if (r and r[0]["intent"] in ("yes", "no") and r[0].get("margin", 0) >= 0.15 and r[0].get("score", 0) >= 0.6
+                and _consistent(t, r[0]["intent"])):
             return {"answer": r[0]["intent"]}
     return None
 

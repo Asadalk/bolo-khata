@@ -46,7 +46,7 @@ MARGIN_READ_ONLY = float(env("NLU_MARGIN_READ_ONLY", "0.05"))  # answering a que
 K = 3
 
 _PRONOUN = re.compile(r"(?<!\S)(उसके|उसका|उसकी|उसको|उसे|उसने|उनका|उनके|उनको|उन्हें|उन्होंने|usko|uska|uske|usne|"
-                      r"unka|unke|unko|unhe|him|her|his|their)(?!\S)", re.I)
+                      r"unka|unke|unko|unhe|him|her|his|their|he|she|they|them|hers)(?!\S)", re.I)
 _SPLIT = re.compile(r"\s*(?:,\s*)?(?<!\S)(?:और|aur|फिर|phir|then|and|तथा|साथ ही|उसके बाद|अब|ab)(?!\S)\s*|\s*[,;]\s*", re.I)
 
 
@@ -64,9 +64,45 @@ def _bank():
             if len(r["actions"]) == 1:
                 a = r["actions"][0]
                 rows.append((mask(r["text"], [a["person"]] if a.get("person") else []), a["intent"]))
+    rows += _train_rows()
     if not rows:
         log.warning("NLU exemplar bank missing: %s", BANK_PATH)
     return [t for t, _ in rows], np.array([i for _, i in rows])
+
+
+# message type (as generated per speaking style) -> intent the judges should learn
+_TYPE_INTENT = {"credit": "credit", "credit_items": "credit", "missing_name": "credit", "missing_amt": "credit",
+                "pron_credit": "credit", "payment": "payment", "pron_payment": "payment", "balance": "balance",
+                "pron_balance": "balance", "total": "total", "summary": "summary", "undo": "undo", "remind": "remind",
+                "yes": "yes", "no": "no", "unclear": "other", "chatter": "other", "chatter_name": "other",
+                "chatter_num": "other"}
+
+
+def _train_rows():
+    """Dialect exemplars (nlu/dialect_train.json): sentences with <NAME>/<AMT> placeholders written by an LLM in 14
+    speaking styles. Placeholders become the same mask tokens the judges see at run time. Sentences that also occur in
+    the dev suite (dialect_bank.json) are dropped, so train and dev stay independent."""
+    path = BANK_PATH.with_name("dialect_train.json")
+    if env("NLU_TRAIN_BANK", "1") == "0" or not path.exists():
+        return []
+    train = json.loads(path.read_text(encoding="utf-8"))
+    dev_path = BANK_PATH.with_name("dialect_bank.json")
+    dev = set()
+    if dev_path.exists():
+        dev = {x for d in json.loads(dev_path.read_text(encoding="utf-8")).values() for v in d.values() for x in v}
+    out = []
+    for style, cells in train.items():
+        for mtype, sents in cells.items():
+            intent = _TYPE_INTENT.get(mtype)
+            if not intent:
+                continue
+            for x in sents:
+                if x in dev:
+                    continue
+                t = re.sub(r"<NAME2?>", NAME_MASK, x)
+                t = re.sub(r"<(?:AMT2?|QTY|RATE)>", "#", t).replace("<ITEM>", "सामान")
+                out.append((t, intent))
+    return out
 
 
 NAME_MASK = "ग्राहक"   # "customer"
@@ -84,7 +120,10 @@ def mask(text: str, names: list[str]) -> str:
         if core and any(T.names_match(core, n) for n in names if n and n != "<prev>"):
             w = w.replace(core, NAME_MASK)
         out.append(w)
-    return re.sub(r"\d+(?:\.\d+)?", "#", " ".join(out))
+    t = re.sub(r"\d+(?:\.\d+)?", "#", " ".join(out))
+    if env("NLU_STRIP_PUNCT", "0") == "0":   # measured: stripping punctuation LOWERS accuracy (tuned with it)
+        return t
+    return re.sub(r"[?!।.,]+", " ", t).strip()    # "कितना बाकी है?" and "कितना बाकी है" must score the same
 
 
 # ------------------------------------------------------------------ judge A: embeddings
@@ -178,7 +217,9 @@ _CUES = {
                r"(जोड़|जोड|jod|add|plus|चढ़ा|चढा|chadha|डाल|daal|ले गया|ले गई|ले गए|le gaya|लिया|liya|took|सामान)"],
     "payment": [rf"{_W}(ने|ne){_E}.*(दिए|दिया|दिये|दे दिए|diye|diya|लौटा|lauta|जमा|jama|चुका|chuka|भर|paid)",
                 rf"{_W}(से|se){_E}.*(हटा|घटा|काट|कम|hata|ghata|kaat|kam|minus|मिले|mile)",
-                r"(paid|returned|deposit|repaid|wapas|वापस|लौटा|lauta|चुका|chuka|deduct|minus|subtract)"],
+                r"(paid|returned|deposit|repaid|wapas|वापस|लौटा|lauta|चुका|chuka|deduct|minus|subtract)",
+                r"(बंद कर|बन्द कर|खत्म|ख़त्म|चुकता|चुकती|settle|settled|clear|साफ़ कर|साफ कर|band kar|khatam|chukta)",
+                r"(गल्ले|गल्ला|गल्लो|कैश बॉक्स|कैश बाक्स|cash box|cashbox|तिजोरी|till).*(डाल|daal|रख|जमा|jama)"],
     "balance": [r"(कितना|कितने|kitna|kitne|how much).*(बाकी|बकाया|baaki|baki|bakaya|owe|due|pending|हिसाब|hisab|चढ़ा)",
                 r"(बाकी|बकाया|owe|owes|due)"],
     "total": [r"(कुल|सब|सबका|सबको|पूरा|पूरी|पूरे|total|all|everyone|सारे).*(बाकी|बकाया|owe|due|pending|लेना)"],
@@ -295,7 +336,14 @@ _NOT_NAME_WORDS = {"mein", "main", "me", "account", "amount", "khata", "khate", 
                    "hum", "main", "tum", "aap", "wo", "ye", "bai", "ji", "bhai",
                    "मिला", "मिलाके", "मिलाकर", "सब", "सबका", "सबको", "पूरा", "पूरी", "कुल", "दुकान", "आज", "कल",
                    "mila", "milake", "sab", "sabka", "poora", "pura", "kul", "dukan", "aaj", "kal",
-                   "कितना", "कितने", "कितनी", "केतना", "kitna", "kitne", "रख", "रखा", "रखो", "दे", "ले", "दो"}
+                   "कितना", "कितने", "कितनी", "केतना", "kitna", "kitne", "रख", "रखा", "रखो", "दे", "ले", "दो",
+                   "ग्राहक", "ग्राहकों", "ग्राहकां", "ग्राहकन", "customer", "customers", "सभी", "सारे", "बिल", "bill",
+                   "pay", "owe", "owes", "he", "she", "him", "her", "them", "they", "his", "their", "pending", "unpaid"}
+
+
+_ALL_WORDS = re.compile(r"(?<![^\s,.!?।])(सब|सबका|सबके|सबको|सारे|सभी|सारों|all|every|everyone|everybody|sab|sabka|sare|sabhi)"
+                        r"(?![^\s,.!?।])", re.I)
+_POSTPOS = {"को", "ने", "का", "की", "के", "से", "में", "मे", "पर", "ko", "ne", "ka", "ki", "ke", "se", "mein", "par"}
 
 
 def slot_person(clause: str, known: list[str], prev: str | None):
@@ -305,7 +353,10 @@ def slot_person(clause: str, known: list[str], prev: str | None):
 
     raw = re.findall(r"[^\s,.!?।]+", clause)
     # speech recognition splits names ("सोहम" -> "सो हम"): also try each pair of neighbouring words joined
-    cands = [w for w in raw if w.lower() not in _NOT_NAME_WORDS] + [a + b for a, b in zip(raw, raw[1:])]
+    singles = [w for w in raw if w.lower() not in _NOT_NAME_WORDS]
+    # a split name ("सो हम"): only a SHORT first piece + a second piece that is not a postposition (राजू+ने is not a name)
+    pairs = [a + b for a, b in zip(raw, raw[1:]) if len(a) <= 3 and b not in _POSTPOS and a.lower() not in _NOT_NAME_WORDS]
+    cands = singles + pairs
     best = None   # pick the BEST matching customer, not the first one in the list
     for k in known:
         for w in cands:
@@ -313,7 +364,7 @@ def slot_person(clause: str, known: list[str], prev: str | None):
             if len(core) < 3 or core.lower() in _NOT_NAME_WORDS:   # "रख" must never match "Rekha"
                 continue
             if _close_name(core, k):
-                q = (T._name_key(core) == T._name_key(k), len(core))
+                q = (core in singles, T._name_key(core) == T._name_key(k), len(core))   # a real word beats a joined pair
                 if best is None or q > best[0]:
                     best = (q, k)
     if best:
@@ -461,6 +512,9 @@ def _understand_llm(text, llm_acts, known, prev, embed_model):
                 p = slot_person(c, known, prev)
                 missing = missing or not p
             act["person"] = p
+        if intent in NEEDS_AMOUNT and len(set(re.findall(r"\d+(?:\.\d+)?", rules_fix(c)))) > 1 \
+                and not (isinstance(la.get("qty"), (int, float)) and isinstance(la.get("rate"), (int, float))):
+            slots_ok = False        # two numbers but no clear quantity x rate: read it back
         direction_said = intent not in NEEDS_AMOUNT or cu.get(intent, 0) > 0
         if intent not in LEDGER:
             act["decision"] = "pass"
@@ -488,6 +542,19 @@ def _understand_offline(text, known, prev, embed_model):
     for c, se, le, cu in zip(clauses, sem, lex, cue):
         ranked = _scores(se, le, cu)
         (best, s1), (_, s2) = ranked[0], ranked[1]
+        sc = dict(ranked)
+        if best in ("balance", "total") and ranked[1][0] in ("balance", "total"):
+            # Judges often can't tell "how much does Ramesh owe" from "how much do ALL owe" - and don't have to:
+            # when exactly those two compete, measure the margin against every OTHER intent, and let a KNOWN
+            # customer in the sentence (or a pronoun) pick 'balance'. Needs a big margin; otherwise unchanged.
+            others = max(v for k, v in sc.items() if k not in ("balance", "total"))
+            if s1 >= 0.30 and s1 - others >= 0.20:
+                s2 = others
+                words = re.findall(r"[^\s,.!?।]+", c)
+                known_named = any(_close_name(w, k) for k in known for w in words
+                                  if len(w) >= 3 and w.lower() not in _NOT_NAME_WORDS)
+                if known_named or _PRONOUN.search(c):
+                    best = "balance"
         if s1 < TAU_MIN:   # nobody is confident it is a ledger instruction at all -> it isn't one
             best = "other"
         act = {"intent": best, "clause": c, "score": round(s1, 3), "margin": round(s1 - s2, 3)}
@@ -495,6 +562,13 @@ def _understand_offline(text, known, prev, embed_model):
             act["amount"] = slot_amount(c)
         if best in NEEDS_PERSON:
             act["person"] = slot_person(c, known, prev)
+        if best == "total" and any(_close_name(w, k) for k in known for w in re.findall(r"[^\s,.!?।]+", c)
+                                   if len(w) >= 3 and w.lower() not in _NOT_NAME_WORDS) \
+                and not _ALL_WORDS.search(c):
+            best = act["intent"] = "balance"      # "Arjun ka total unpaid amount": Arjun's total, not the shop's
+            act["person"] = slot_person(c, known, prev)
+        if best == "balance" and not act.get("person") and cu.get("total", 0) > 0:
+            best = act["intent"] = "total"   # "सबका कितना बाकी है": a question about EVERYONE, nobody named
         if best not in LEDGER:
             act["decision"] = "pass"
         elif (best in NEEDS_PERSON and not act.get("person")) or (best in NEEDS_AMOUNT and act.get("amount") is None):
@@ -504,6 +578,8 @@ def _understand_offline(text, known, prev, embed_model):
             act["decision"] = "execute" if s1 - s2 >= need else "confirm"   # calibrated margin (TAU_MIN gates above)
             if best in NEEDS_AMOUNT and not cu.get(best, 0) > 0:
                 act["decision"] = "confirm"   # direction (credit/payment) was never said: read back, don't guess
+            if best in NEEDS_AMOUNT and len(set(re.findall(r"\d+(?:\.\d+)?", rules_fix(c)))) > 1:
+                act["decision"] = "confirm"   # two numbers ("4 इकाई 40 रुपये"): quantity x rate? total? read it back
             if best in NEEDS_AMOUNT and _COUNT_NO_RATE.search(rules_fix(c)) and not _RATE.search(rules_fix(c)):
                 act["decision"] = "confirm"   # "2 packet biscuit, 20 rupees": each or total? read back, don't guess
         actions.append(act)
